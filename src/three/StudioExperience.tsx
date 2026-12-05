@@ -309,12 +309,12 @@ function TechSculptureRig({ scrollProgressRef }: StudioExperienceProps) {
       rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, baseRotY + mouseX, 0.08);
       rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, baseRotX - mouseY, 0.08);
 
-      // Responsive 3D scale so small mobile screens frame the entire sculpture cleanly!
+      // Big full-screen 3D sculpture shifted right on desktop so left-aligned hero text stays 100% crisp
       const viewportW = state.size.width;
-      const baseScale = viewportW < 480 ? 0.56 : viewportW < 768 ? 0.72 : viewportW < 1024 ? 0.88 : 1.08;
-      const targetX = 0;
-      const targetY = -0.04 + heroToHelix * 0.14;
-      const targetScale = baseScale + heroToHelix * 0.04 + burstRef.current * 0.08;
+      const baseScale = viewportW < 480 ? 0.72 : viewportW < 768 ? 0.92 : viewportW < 1024 ? 1.15 : 1.38;
+      const targetX = viewportW >= 1024 ? 1.15 * (1 - heroToHelix) : 0;
+      const targetY = -0.05 + heroToHelix * 0.14;
+      const targetScale = baseScale - heroToHelix * 0.28 + burstRef.current * 0.08;
       rootRef.current.position.x = THREE.MathUtils.lerp(rootRef.current.position.x, targetX, 0.06);
       rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, targetY, 0.06);
       rootRef.current.scale.setScalar(THREE.MathUtils.lerp(rootRef.current.scale.x, targetScale, 0.1));

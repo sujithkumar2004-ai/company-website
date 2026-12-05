@@ -8,6 +8,7 @@ import { StudioExperience } from './three/StudioExperience';
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState('Starter (₹19,999 + ₹2,499/month)');
+  const [cursor, setCursor] = useState({ x: -500, y: -500 });
   const scrollProgressRef = useRef(0);
 
   useEffect(() => {
@@ -17,9 +18,17 @@ export default function App() {
       scrollProgressRef.current = Math.min(1, Math.max(0, scrollTop / maxScroll));
     };
 
+    const handleMove = (e: MouseEvent) => {
+      setCursor({ x: e.clientX, y: e.clientY });
+    };
+
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleMove);
+    };
   }, []);
 
   return (
@@ -27,7 +36,7 @@ export default function App() {
       {/* Global Cosmic Eclipse Blue Orbital Arc (cleanly framed, no top clipping) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-[18vh] h-[82vw] w-[82vw] -translate-x-1/2 rounded-full border-[2.5px] border-[#1d4ed8]/80 shadow-[0_0_90px_rgba(29,78,216,0.5),inset_0_0_65px_rgba(99,102,241,0.28)] sm:top-[9vh] sm:h-[82vh] sm:w-[82vh]"
+          className="absolute left-1/2 top-[-8vh] h-[116vh] w-[116vh] -translate-x-1/2 rounded-full border-[2.5px] border-[#1d4ed8]/80 shadow-[0_0_110px_rgba(29,78,216,0.55),inset_0_0_80px_rgba(99,102,241,0.3)]"
           style={{
             maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 85%)',
             WebkitMaskImage:
@@ -35,6 +44,14 @@ export default function App() {
           }}
         />
       </div>
+
+      {/* Interactive Cursor Aurora Spotlight illuminating the cosmic grid */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.14), rgba(46, 59, 255, 0.06) 40%, transparent 72%)`,
+        }}
+      />
 
       {/* Global Architectural Hairline Border Grid */}
       <div className="sky-border-grid pointer-events-none fixed inset-0 z-0" />
@@ -46,53 +63,52 @@ export default function App() {
 
       <Navbar isDarkSection={true} />
 
-      {/* 01 / HERO SECTION — Balanced Swiss-Grid on Desktop + Dedicated 3D Window on Mobile */}
-      <section className="relative z-20 flex min-h-screen flex-col justify-between px-4 pb-8 pt-20 sm:px-10 sm:pb-12 sm:pt-28 lg:justify-center">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:items-stretch lg:gap-10">
-          {/* Left Column (strictly inside left 23% — unclipped Syne + unified left-to-right blur animation) */}
-          <div className="order-3 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-1 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <div className="grid grid-cols-2 gap-4 lg:flex lg:flex-col lg:gap-5">
-              {[
-                { word: 'FROM', sub: '01 — Strategy & Discovery', color: 'text-slate-400', subColor: 'text-slate-400' },
-                { word: 'IDEAS', sub: '02 — 3D Design & Experience', color: 'text-slate-300', subColor: 'text-slate-400' },
-                { word: 'TO', sub: '03 — Websites, Apps & AI', color: 'text-white', subColor: 'text-slate-300' },
-                { word: 'BUSINESS.', sub: '04 — Digital Growth Engine', color: 'text-gradient-machine', subColor: 'text-[#93c5fd]' },
-              ].map((item, i) => (
-                <motion.div
-                  key={item.word}
-                  initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="transition-transform duration-300 hover:translate-x-1.5"
-                >
-                  <span
-                    className={`block font-syne text-xl font-extrabold uppercase leading-[0.98] tracking-[-0.02em] sm:text-3xl lg:text-[2.1rem] xl:text-[2.4rem] ${item.color}`}
-                  >
-                    {item.word}
-                  </span>
-                  <span className={`mt-1 block font-serif-editorial text-xs italic tracking-wide sm:text-sm ${item.subColor}`}>
-                    {item.sub}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+      {/* 01 / HERO SECTION — Cinematic Full-Screen 3D + Mixed-Type Editorial Centerpiece + Interactive Bottom Dock */}
+      <section className="relative z-20 flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-7 pt-20 sm:px-10 sm:pt-24">
+        {/* Subtle Giant Ghost Watermark behind the 3D Sculpture */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center font-syne text-[22vw] font-extrabold uppercase leading-none tracking-[-0.06em] text-white/[0.025]">
+          NEXOVA
+        </div>
 
-          {/* Mobile-only open 3D showcase spacer so users can see & tap the 3D sculpture clearly */}
-          <div className="order-2 h-[220px] sm:h-[280px] lg:hidden" />
+        {/* Left-Aligned Consistent Editorial Block (matches About Us, Plans & Contact) */}
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-start justify-center text-left">
+          <div className="max-w-xl">
+            {/* Consistent Eyebrow with Leading Cobalt Bar */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-3"
+            >
+              <span className="h-[2px] w-8 bg-[#2e3bff]" />
+              <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#93c5fd]">
+                From Ideas To Business
+              </span>
+            </motion.div>
 
-          {/* Right Column (strictly inside right 24% — unclipped Syne + unified left-to-right blur animation) */}
-          <div className="order-1 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-2 lg:w-[24%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <h1 className="flex flex-col gap-1 font-syne text-2xl font-extrabold uppercase leading-[0.96] tracking-[-0.03em] sm:text-4xl lg:text-[1.82rem] xl:text-[2.15rem]">
-              {["LET'S", 'BUILD', 'YOUR', 'DIGITAL', 'FUTURE', 'TOGETHER.'].map((word, i) => (
+            {/* Consistent Uppercase Syne Headline */}
+            <h1 className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-syne text-3xl font-bold uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
+              {["LET'S", 'BUILD', 'YOUR'].map((word, i) => (
                 <motion.span
                   key={word}
-                  initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
+                  initial={{ opacity: 0, x: -28, filter: 'blur(6px)' }}
                   whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                   viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-gradient-machine block transition-transform duration-300 hover:translate-x-1.5"
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>
+              ))}
+              {['DIGITAL', 'FUTURE', 'TOGETHER'].map((word, i) => (
+                <motion.span
+                  key={word}
+                  initial={{ opacity: 0, x: -28, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: (i + 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-gradient-machine inline-block"
                 >
                   {word}
                 </motion.span>
@@ -100,14 +116,30 @@ export default function App() {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, x: -24, filter: 'blur(4px)' }}
-              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 border-t border-white/15 pt-3 font-serif-editorial text-base italic leading-snug tracking-wide text-slate-200 sm:text-lg"
+              transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
             >
               Websites, Apps &amp; Automation — All Under One Roof.
             </motion.p>
+
+            {/* Left-Aligned Action Dock */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="mt-7 flex flex-wrap items-center gap-3"
+            >
+              <a
+                href="#pricing"
+                className="bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#030510] transition hover:bg-[#2e3bff] hover:text-white"
+              >
+                Explore Plans →
+              </a>
+            </motion.div>
           </div>
         </div>
       </section>
