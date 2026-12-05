@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
 import { ContactSection } from './components/ContactSection';
-import { MachineLine, TypewriterTicker } from './components/MotionText';
+import { TypewriterTicker } from './components/MotionText';
 import { StudioExperience } from './three/StudioExperience';
 
 export default function App() {
@@ -23,7 +23,7 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" className="sky-atmosphere-bg relative min-h-screen text-white">
+    <div id="top" className="sky-atmosphere-bg relative min-h-screen overflow-x-hidden text-white">
       {/* Global Cosmic Eclipse Blue Orbital Arc (cleanly framed, no top clipping) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
@@ -49,89 +49,66 @@ export default function App() {
       {/* 01 / HERO SECTION — Balanced Swiss-Grid on Desktop + Dedicated 3D Window on Mobile */}
       <section className="relative z-20 flex min-h-screen flex-col justify-between px-4 pb-8 pt-20 sm:px-10 sm:pb-12 sm:pt-28 lg:justify-center">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:items-stretch lg:gap-10">
-          {/* Left Column (2x2 compact grid below 3D window on mobile, left 23% on desktop) */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="order-3 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-1 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
-          >
+          {/* Left Column (strictly inside left 23% — unclipped Syne + unified left-to-right blur animation) */}
+          <div className="order-3 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-1 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <div className="grid grid-cols-2 gap-4 lg:flex lg:flex-col lg:gap-5">
-              <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-400 sm:text-4xl lg:text-[2.85rem]">
-                  <MachineLine text="FROM" showCursor={false} delayMs={0} />
-                </span>
-                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-400 sm:text-sm">
-                  01 — Strategy &amp; Discovery
-                </span>
-              </div>
-
-              <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-300 sm:text-4xl lg:text-[2.85rem]">
-                  <MachineLine text="IDEAS" showCursor={false} delayMs={120} />
-                </span>
-                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-400 sm:text-sm">
-                  02 — 3D Design &amp; Experience
-                </span>
-              </div>
-
-              <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.85rem]">
-                  <MachineLine text="TO" showCursor={false} delayMs={240} />
-                </span>
-                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-300 sm:text-sm">
-                  03 — Websites, Apps &amp; AI
-                </span>
-              </div>
-
-              <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-gradient-machine sm:text-4xl lg:text-[2.85rem]">
-                  <MachineLine text="BUSINESS." showCursor={true} delayMs={360} />
-                </span>
-                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-[#93c5fd] sm:text-sm">
-                  04 — Digital Growth Engine
-                </span>
-              </div>
+              {[
+                { word: 'FROM', sub: '01 — Strategy & Discovery', color: 'text-slate-400', subColor: 'text-slate-400' },
+                { word: 'IDEAS', sub: '02 — 3D Design & Experience', color: 'text-slate-300', subColor: 'text-slate-400' },
+                { word: 'TO', sub: '03 — Websites, Apps & AI', color: 'text-white', subColor: 'text-slate-300' },
+                { word: 'BUSINESS.', sub: '04 — Digital Growth Engine', color: 'text-gradient-machine', subColor: 'text-[#93c5fd]' },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.word}
+                  initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="transition-transform duration-300 hover:translate-x-1.5"
+                >
+                  <span
+                    className={`block font-syne text-xl font-extrabold uppercase leading-[0.98] tracking-[-0.02em] sm:text-3xl lg:text-[2.1rem] xl:text-[2.4rem] ${item.color}`}
+                  >
+                    {item.word}
+                  </span>
+                  <span className={`mt-1 block font-serif-editorial text-xs italic tracking-wide sm:text-sm ${item.subColor}`}>
+                    {item.sub}
+                  </span>
+                </motion.div>
+              ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Mobile-only open 3D showcase spacer so users can see & tap the 3D sculpture clearly */}
           <div className="order-2 h-[220px] sm:h-[280px] lg:hidden" />
 
-          {/* Right Column (top headline on mobile, right 23% on desktop) */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-2 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
-          >
-            <h1 className="flex flex-col gap-0.5 font-syne text-[2rem] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-gradient-machine sm:text-5xl lg:text-[3.3rem]">
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="LET'S" showCursor={false} delayMs={0} />
-              </span>
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="BUILD" showCursor={false} delayMs={100} />
-              </span>
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="YOUR" showCursor={false} delayMs={200} />
-              </span>
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="DIGITAL" showCursor={false} delayMs={300} />
-              </span>
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="FUTURE" showCursor={false} delayMs={400} />
-              </span>
-              <span className="block transition-transform duration-300 hover:translate-x-1.5">
-                <MachineLine text="TOGETHER." showCursor={true} delayMs={500} />
-              </span>
+          {/* Right Column (strictly inside right 24% — unclipped Syne + unified left-to-right blur animation) */}
+          <div className="order-1 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-2 lg:w-[24%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <h1 className="flex flex-col gap-1 font-syne text-2xl font-extrabold uppercase leading-[0.96] tracking-[-0.03em] sm:text-4xl lg:text-[1.82rem] xl:text-[2.15rem]">
+              {["LET'S", 'BUILD', 'YOUR', 'DIGITAL', 'FUTURE', 'TOGETHER.'].map((word, i) => (
+                <motion.span
+                  key={word}
+                  initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-gradient-machine block transition-transform duration-300 hover:translate-x-1.5"
+                >
+                  {word}
+                </motion.span>
+              ))}
             </h1>
 
-            <p className="mt-4 border-t border-white/15 pt-3 font-serif-editorial text-lg italic leading-snug tracking-wide text-slate-200">
+            <motion.p
+              initial={{ opacity: 0, x: -24, filter: 'blur(4px)' }}
+              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 border-t border-white/15 pt-3 font-serif-editorial text-base italic leading-snug tracking-wide text-slate-200 sm:text-lg"
+            >
               Websites, Apps &amp; Automation — All Under One Roof.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
         </div>
       </section>
 
