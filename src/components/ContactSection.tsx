@@ -135,11 +135,11 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           </motion.a>
         </div>
 
-        {/* Full Architectural Footer */}
-        <footer className="mt-20 border-t border-white/15 pt-12">
-          <div className="grid gap-10 sm:grid-cols-12">
+        {/* Full Architectural Footer — transparent on all screen sizes */}
+        <footer className="mt-14 border-t border-white/15 pt-10 sm:mt-20 sm:pt-12">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
             {/* Brand Column */}
-            <div className="sm:col-span-5">
+            <div className="max-w-xs">
               <a href="#top" className="inline-flex items-center gap-3">
                 <svg viewBox="0 0 42 24" className="h-5 w-9 text-white" fill="none">
                   <circle cx="11" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
@@ -151,78 +151,81 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
                   NEXOVA<span className="text-[#2e3bff]">.</span>Studio
                 </span>
               </a>
-              <p className="mt-3 max-w-xs font-serif-editorial text-base italic text-slate-300">
+              <p className="mt-3 font-serif-editorial text-base italic text-slate-300">
                 Websites, Apps &amp; Automation — Built today. Live tomorrow.
               </p>
             </div>
 
-            {/* Navigation Column */}
-            <div className="sm:col-span-3">
-              <div className="font-syne text-[11px] font-bold uppercase tracking-[0.2em] text-[#93c5fd]">
-                Navigation
+            {/* Side-by-side Flex Group for Navigation & Direct Contact (works cleanly on mobile too!) */}
+            <div className="flex flex-wrap justify-between gap-8 sm:gap-16">
+              {/* Navigation */}
+              <div>
+                <div className="font-syne text-[11px] font-bold uppercase tracking-[0.2em] text-[#93c5fd]">
+                  Navigation
+                </div>
+                <ul className="mt-3 space-y-2 font-mono-hud text-xs uppercase tracking-[0.14em] text-slate-300">
+                  <li>
+                    <a href="#top" className="transition hover:text-white">
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#about" className="transition hover:text-white">
+                      About
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#pricing" className="transition hover:text-white">
+                      Plans
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" className="transition hover:text-white">
+                      Contact
+                    </a>
+                  </li>
+                </ul>
               </div>
-              <ul className="mt-3.5 space-y-2 font-mono-hud text-xs uppercase tracking-[0.14em] text-slate-300">
-                <li>
-                  <a href="#top" className="transition hover:text-white">
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a href="#about" className="transition hover:text-white">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="transition hover:text-white">
-                    Plans
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="transition hover:text-white">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </div>
 
-            {/* Direct Contact Column */}
-            <div className="sm:col-span-4">
-              <div className="font-syne text-[11px] font-bold uppercase tracking-[0.2em] text-[#93c5fd]">
-                Direct Contact
+              {/* Direct Contact */}
+              <div>
+                <div className="font-syne text-[11px] font-bold uppercase tracking-[0.2em] text-[#93c5fd]">
+                  Direct Contact
+                </div>
+                <ul className="mt-3 space-y-2.5 font-mono-hud text-xs text-slate-200">
+                  <li>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 transition hover:text-[#93c5fd]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#7e8bff]" />
+                      {PHONE_DISPLAY}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-2 break-all transition hover:text-[#93c5fd]"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#7e8bff]" />
+                      {EMAIL_ADDRESS}
+                    </a>
+                  </li>
+                </ul>
               </div>
-              <ul className="mt-3.5 space-y-2.5 font-mono-hud text-xs text-slate-200">
-                <li>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 transition hover:text-[#93c5fd]"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#7e8bff]" />
-                    {PHONE_DISPLAY}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-2 break-all transition hover:text-[#93c5fd]"
-                  >
-                    <Mail className="h-3.5 w-3.5 text-[#7e8bff]" />
-                    {EMAIL_ADDRESS}
-                  </a>
-                </li>
-              </ul>
             </div>
           </div>
 
           {/* Editorial Giant Wordmark Bottom Strip */}
-          <div className="mt-14 border-t border-white/10 pt-8">
-            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="font-syne text-5xl font-extrabold uppercase leading-none tracking-[-0.04em] text-white/15 select-none sm:text-7xl lg:text-8xl">
+          <div className="mt-10 border-t border-white/10 pt-6 sm:mt-14 sm:pt-8">
+            <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+              <div className="font-syne text-4xl font-extrabold uppercase leading-none tracking-[-0.04em] text-white/15 select-none sm:text-7xl lg:text-8xl">
                 NEXOVA<span className="text-[#2e3bff]/60">.</span>
               </div>
 
-              <div className="flex items-center gap-6">
+              <div className="flex w-full items-center justify-between gap-6 sm:w-auto sm:justify-end">
                 <span className="font-serif-editorial text-sm italic text-slate-400">
                   © {new Date().getFullYear()} Nexova Studio
                 </span>

@@ -70,8 +70,8 @@ export default function App() {
           NEXOVA
         </div>
 
-        {/* Left-Aligned Consistent Editorial Block (matches About Us, Plans & Contact) */}
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-start justify-center text-left">
+        {/* Left-Aligned Consistent Editorial Block — Top-anchored on mobile so it NEVER overlaps the 3D monitor; vertically centered on desktop */}
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-start justify-start pt-4 text-left lg:justify-center lg:pt-0">
           <div className="max-w-xl">
             {/* Consistent Eyebrow with Leading Cobalt Bar */}
             <motion.div
@@ -125,13 +125,13 @@ export default function App() {
               Websites, Apps &amp; Automation — All Under One Roof.
             </motion.p>
 
-            {/* Left-Aligned Action Dock */}
+            {/* Desktop Action Dock (hidden on mobile so button sits below the 3D animation) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="mt-7 flex flex-wrap items-center gap-3"
+              className="mt-7 hidden flex-wrap items-center gap-3 lg:flex"
             >
               <a
                 href="#pricing"
@@ -142,6 +142,22 @@ export default function App() {
             </motion.div>
           </div>
         </div>
+
+        {/* Mobile Bottom Action Button — sits cleanly below the 3D animation image */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mt-auto flex justify-center pb-2 lg:hidden"
+        >
+          <a
+            href="#pricing"
+            className="bg-white px-6 py-3 font-syne text-xs font-bold uppercase tracking-[0.14em] text-[#030510] shadow-lg transition hover:bg-[#2e3bff] hover:text-white"
+          >
+            Explore Plans →
+          </a>
+        </motion.div>
       </section>
 
       {/* 02 / ABOUT US SECTION — Software, Website & Automation Team (1-Day Delivery) */}
