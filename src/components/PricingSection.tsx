@@ -87,7 +87,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative z-20 scroll-mt-24 px-6 pb-10 pt-10 sm:px-10"
+      className="relative z-20 scroll-mt-24 px-4 pb-10 pt-10 sm:px-10"
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Compact Editorial Header Row — fits cleanly inside 1 viewport */}

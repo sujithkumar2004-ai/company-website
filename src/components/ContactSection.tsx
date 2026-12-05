@@ -20,7 +20,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-20 scroll-mt-24 bg-transparent px-6 pb-10 pt-24 text-white sm:px-10 sm:pt-28"
+      className="relative z-20 scroll-mt-24 bg-transparent px-4 pb-10 pt-16 text-white sm:px-10 sm:pt-28"
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Consistent Eyebrow */}
@@ -96,7 +96,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
               </span>
             </div>
 
-            <div className="mt-7 font-mono-hud text-2xl font-bold tracking-tight text-white sm:text-[1.65rem]">
+            <div className="mt-6 font-mono-hud text-xl font-bold tracking-tight text-white sm:mt-7 sm:text-[1.65rem]">
               {PHONE_DISPLAY}
             </div>
 
@@ -124,7 +124,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
               </span>
             </div>
 
-            <div className="mt-7 break-all font-mono-hud text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <div className="mt-6 break-all font-mono-hud text-lg font-bold tracking-tight text-white sm:mt-7 sm:text-2xl">
               {EMAIL_ADDRESS}
             </div>
 

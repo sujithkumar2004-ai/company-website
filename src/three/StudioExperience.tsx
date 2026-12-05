@@ -309,10 +309,12 @@ function TechSculptureRig({ scrollProgressRef }: StudioExperienceProps) {
       rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, baseRotY + mouseX, 0.08);
       rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, baseRotX - mouseY, 0.08);
 
-      // Bigger, bolder inner 3D devices + springy pulse on touch/click
+      // Responsive 3D scale so small mobile screens frame the entire sculpture cleanly!
+      const viewportW = state.size.width;
+      const baseScale = viewportW < 480 ? 0.56 : viewportW < 768 ? 0.72 : viewportW < 1024 ? 0.88 : 1.08;
       const targetX = 0;
       const targetY = -0.04 + heroToHelix * 0.14;
-      const targetScale = 1.08 + heroToHelix * 0.04 + burstRef.current * 0.09;
+      const targetScale = baseScale + heroToHelix * 0.04 + burstRef.current * 0.08;
       rootRef.current.position.x = THREE.MathUtils.lerp(rootRef.current.position.x, targetX, 0.06);
       rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, targetY, 0.06);
       rootRef.current.scale.setScalar(THREE.MathUtils.lerp(rootRef.current.scale.x, targetScale, 0.1));

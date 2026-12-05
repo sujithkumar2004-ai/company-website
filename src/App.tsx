@@ -27,7 +27,7 @@ export default function App() {
       {/* Global Cosmic Eclipse Blue Orbital Arc (cleanly framed, no top clipping) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-[9vh] h-[82vh] w-[82vh] -translate-x-1/2 rounded-full border-[2.5px] border-[#1d4ed8]/80 shadow-[0_0_90px_rgba(29,78,216,0.5),inset_0_0_65px_rgba(99,102,241,0.28)]"
+          className="absolute left-1/2 top-[18vh] h-[82vw] w-[82vw] -translate-x-1/2 rounded-full border-[2.5px] border-[#1d4ed8]/80 shadow-[0_0_90px_rgba(29,78,216,0.5),inset_0_0_65px_rgba(99,102,241,0.28)] sm:top-[9vh] sm:h-[82vh] sm:w-[82vh]"
           style={{
             maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 85%)',
             WebkitMaskImage:
@@ -46,65 +46,68 @@ export default function App() {
 
       <Navbar isDarkSection={true} />
 
-      {/* 01 / HERO SECTION — Balanced Swiss-Grid Left/Right Framing around Center 3D Sculpture */}
-      <section className="relative z-20 flex min-h-screen flex-col justify-center px-6 pb-12 pt-28 sm:px-10">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-10 lg:flex-row lg:items-stretch">
-          {/* Left Column (strictly inside left 23% — staggered Syne cascade, replays on scroll up) */}
+      {/* 01 / HERO SECTION — Balanced Swiss-Grid on Desktop + Dedicated 3D Window on Mobile */}
+      <section className="relative z-20 flex min-h-screen flex-col justify-between px-4 pb-8 pt-20 sm:px-10 sm:pb-12 sm:pt-28 lg:justify-center">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-6 lg:flex-row lg:items-stretch lg:gap-10">
+          {/* Left Column (2x2 compact grid below 3D window on mobile, left 23% on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-center text-left lg:w-[23%]"
+            className="order-3 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-1 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
           >
-            <div className="flex flex-col gap-5">
+            <div className="grid grid-cols-2 gap-4 lg:flex lg:flex-col lg:gap-5">
               <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-400 sm:text-4xl lg:text-[2.85rem]">
+                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-400 sm:text-4xl lg:text-[2.85rem]">
                   <MachineLine text="FROM" showCursor={false} delayMs={0} />
                 </span>
-                <span className="mt-1 block font-serif-editorial text-sm italic tracking-wide text-slate-400">
+                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-400 sm:text-sm">
                   01 — Strategy &amp; Discovery
                 </span>
               </div>
 
               <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-300 sm:text-4xl lg:text-[2.85rem]">
+                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-slate-300 sm:text-4xl lg:text-[2.85rem]">
                   <MachineLine text="IDEAS" showCursor={false} delayMs={120} />
                 </span>
-                <span className="mt-1 block font-serif-editorial text-sm italic tracking-wide text-slate-400">
+                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-400 sm:text-sm">
                   02 — 3D Design &amp; Experience
                 </span>
               </div>
 
               <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.85rem]">
+                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.85rem]">
                   <MachineLine text="TO" showCursor={false} delayMs={240} />
                 </span>
-                <span className="mt-1 block font-serif-editorial text-sm italic tracking-wide text-slate-300">
+                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-slate-300 sm:text-sm">
                   03 — Websites, Apps &amp; AI
                 </span>
               </div>
 
               <div className="transition-transform duration-300 hover:translate-x-1.5">
-                <span className="block font-syne text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-gradient-machine sm:text-4xl lg:text-[2.85rem]">
+                <span className="block font-syne text-2xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-gradient-machine sm:text-4xl lg:text-[2.85rem]">
                   <MachineLine text="BUSINESS." showCursor={true} delayMs={360} />
                 </span>
-                <span className="mt-1 block font-serif-editorial text-sm italic tracking-wide text-[#93c5fd]">
+                <span className="mt-1 block font-serif-editorial text-xs italic tracking-wide text-[#93c5fd] sm:text-sm">
                   04 — Digital Growth Engine
                 </span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column (strictly inside right 23% — staggered Syne cascade, replays on scroll up) */}
+          {/* Mobile-only open 3D showcase spacer so users can see & tap the 3D sculpture clearly */}
+          <div className="order-2 h-[220px] sm:h-[280px] lg:hidden" />
+
+          {/* Right Column (top headline on mobile, right 23% on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-center text-left lg:w-[23%]"
+            className="order-1 flex flex-col justify-center border border-white/10 bg-[#02030c]/55 p-4 text-left backdrop-blur-md lg:order-2 lg:w-[23%] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
           >
-            <h1 className="flex flex-col gap-0.5 font-syne text-4xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] text-gradient-machine sm:text-5xl lg:text-[3.3rem]">
+            <h1 className="flex flex-col gap-0.5 font-syne text-[2rem] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-gradient-machine sm:text-5xl lg:text-[3.3rem]">
               <span className="block transition-transform duration-300 hover:translate-x-1.5">
                 <MachineLine text="LET'S" showCursor={false} delayMs={0} />
               </span>
@@ -133,7 +136,7 @@ export default function App() {
       </section>
 
       {/* 02 / ABOUT US SECTION — Software, Website & Automation Team (1-Day Delivery) */}
-      <section id="about" className="relative z-20 scroll-mt-16 px-6 pb-12 pt-12 sm:px-10 sm:pb-14 sm:pt-14">
+      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-10 pt-10 sm:px-10 sm:pb-14 sm:pt-14">
         <div className="mx-auto max-w-[1360px]">
           <motion.div
             initial={{ opacity: 0, x: -32 }}
