@@ -66,8 +66,8 @@ export default function App() {
       {/* 01 / HERO SECTION — Cinematic Full-Screen 3D + Mixed-Type Editorial Centerpiece + Interactive Bottom Dock */}
       <section className="relative z-20 flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-7 pt-20 sm:px-10 sm:pt-24">
         {/* Subtle Giant Ghost Watermark behind the 3D Sculpture */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center font-syne text-[22vw] font-extrabold uppercase leading-none tracking-[-0.06em] text-white/[0.025]">
-          NEXOVA
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center font-syne text-[16vw] font-extrabold uppercase leading-none tracking-[-0.05em] text-white/[0.025]">
+          HENCEBUILT
         </div>
 
         {/* Left-Aligned Consistent Editorial Block — Top-anchored on mobile so it NEVER overlaps the 3D monitor; vertically centered on desktop */}

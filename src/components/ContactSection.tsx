@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { BrandLogo } from './BrandLogo';
 
 interface ContactSectionProps {
   selectedPlan: string;
@@ -10,11 +11,11 @@ const EMAIL_ADDRESS = 'skpersonal04@gmail.com';
 
 export function ContactSection({ selectedPlan }: ContactSectionProps) {
   const whatsappHref = `https://wa.me/919444367345?text=${encodeURIComponent(
-    `Hi Nexova Studio! I would like to discuss ${selectedPlan}.`
+    `Hi HenceBuilt, I'd like to discuss a project. We're looking for help with ${selectedPlan}.`
   )}`;
 
   const mailtoHref = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-    `Project Enquiry — ${selectedPlan}`
+    `Project enquiry for HenceBuilt — ${selectedPlan}`
   )}`;
 
   return (
@@ -140,19 +141,11 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
             {/* Brand Column */}
             <div className="max-w-xs">
-              <a href="#top" className="inline-flex items-center gap-3">
-                <svg viewBox="0 0 42 24" className="h-5 w-9 text-white" fill="none">
-                  <circle cx="11" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
-                  <circle cx="11" cy="12" r="2.6" fill="currentColor" />
-                  <circle cx="31" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
-                  <circle cx="31" cy="12" r="2.6" fill="#2e3bff" />
-                </svg>
-                <span className="font-syne text-lg font-bold tracking-tight text-white">
-                  NEXOVA<span className="text-[#2e3bff]">.</span>Studio
-                </span>
+              <a href="#top" className="inline-flex items-center text-white">
+                <BrandLogo />
               </a>
               <p className="mt-3 font-serif-editorial text-base italic text-slate-300">
-                Websites, Apps &amp; Automation — Built today. Live tomorrow.
+                Built around how your business works.
               </p>
             </div>
 
@@ -221,13 +214,13 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           {/* Editorial Giant Wordmark Bottom Strip */}
           <div className="mt-10 border-t border-white/10 pt-6 sm:mt-14 sm:pt-8">
             <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
-              <div className="font-syne text-4xl font-extrabold uppercase leading-none tracking-[-0.04em] text-white/15 select-none sm:text-7xl lg:text-8xl">
-                NEXOVA<span className="text-[#2e3bff]/60">.</span>
+              <div className="font-syne text-3xl font-extrabold uppercase leading-none tracking-[-0.04em] text-white/15 select-none sm:text-6xl lg:text-7xl">
+                HenceBuilt<span className="text-[#2e3bff]/60">.</span>
               </div>
 
               <div className="flex w-full items-center justify-between gap-6 sm:w-auto sm:justify-end">
                 <span className="font-serif-editorial text-sm italic text-slate-400">
-                  © {new Date().getFullYear()} Nexova Studio
+                  © {new Date().getFullYear()} HenceBuilt
                 </span>
                 <a
                   href="#top"

@@ -35,7 +35,7 @@ const PRICING_TIERS: PricingTier[] = [
     ],
     selectValue: 'Starter (₹19,999 + ₹2,499/month)',
     whatsappText:
-      'Hi Nexova Studio! I am interested in the Starter package (₹19,999 + ₹2,499/month maintenance).',
+      "Hi HenceBuilt, I'd like to discuss the Starter package (₹19,999 + ₹2,499/month maintenance).",
   },
   {
     index: '02',
@@ -57,7 +57,7 @@ const PRICING_TIERS: PricingTier[] = [
     ],
     selectValue: 'Business Growth (₹39,999 + ₹5,999/month)',
     whatsappText:
-      'Hi Nexova Studio! I am interested in the Business Growth package (₹39,999 + ₹5,999/month maintenance).',
+      "Hi HenceBuilt, I'd like to discuss the Business Growth package (₹39,999 + ₹5,999/month maintenance).",
   },
   {
     index: '03',
@@ -79,7 +79,7 @@ const PRICING_TIERS: PricingTier[] = [
     ],
     selectValue: 'Intelligent Commerce (₹79,999 + ₹11,999/month)',
     whatsappText:
-      'Hi Nexova Studio! I am interested in the Intelligent Commerce package (₹79,999 + ₹11,999/month maintenance).',
+      "Hi HenceBuilt, I'd like to discuss the Intelligent Commerce package (₹79,999 + ₹11,999/month maintenance).",
   },
 ];
 

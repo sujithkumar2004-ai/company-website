@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   isDarkSection: boolean;
@@ -25,7 +26,7 @@ export function Navbar({ isDarkSection }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-4 sm:h-[74px] sm:px-10">
-        {/* Left: Minimal line-art mark + NEXOVA.Studio */}
+        {/* Left: HenceBuilt HB Monogram + Wordmark */}
         <motion.a
           href="#top"
           onClick={() => {
@@ -34,21 +35,9 @@ export function Navbar({ isDarkSection }: NavbarProps) {
           }}
           whileHover={{ x: 2 }}
           whileTap={{ scale: 0.96 }}
-          className="group flex items-center gap-2.5 sm:gap-3"
+          className="group flex items-center"
         >
-          <svg
-            viewBox="0 0 42 24"
-            className="h-4 w-8 transition-transform duration-300 group-hover:scale-105 sm:h-5 sm:w-9"
-            fill="none"
-          >
-            <circle cx="11" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="11" cy="12" r="2.6" fill="currentColor" />
-            <circle cx="31" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="31" cy="12" r="2.6" fill="#2e3bff" />
-          </svg>
-          <span className="font-syne text-[15px] font-bold tracking-tight sm:text-[17px]">
-            NEXOVA<span className="text-[#2e3bff]">.</span>Studio
-          </span>
+          <BrandLogo />
         </motion.a>
 
         {/* Desktop Interactive Section Tabs */}

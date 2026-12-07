@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="32" fill="#2E3BFF" />
+  <!-- Shared-stem HB monogram with clipped upper B counter -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M15 16H22V28.5H29V16H41.5C46.5 16 49.5 18.8 49.5 23.2C49.5 26.2 47.9 28.5 45.2 29.6C48.5 30.6 50.5 33.4 50.5 37.2C50.5 42.3 46.8 45.5 41.2 45.5H29V35H22V45.5H15V16ZM36 21.5V27.2H40.6C42.1 27.2 43 26.3 43 24.7L40.4 21.5H36ZM36 33.2V39.8H40.9C42.8 39.8 44 38.6 44 36.5C44 34.4 42.8 33.2 40.9 33.2H36Z"
+    fill="#FFFFFF"
+  />
+</svg>

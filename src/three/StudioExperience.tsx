@@ -33,7 +33,7 @@ function makeTexture(width: number, height: number) {
 }
 
 const CODE_LINES = [
-  { text: 'import { Nexova3D } from "@chennai/studio";', color: '#7dd3fc' },
+  { text: 'import { HenceBuilt } from "@hencebuilt/core";', color: '#7dd3fc' },
   { text: 'const site = buildWebsite({ pages: 5, seo: true });', color: '#e2e8f0' },
   { text: 'await whatsapp.connect("+91-94443-67345");', color: '#86efac' },
   { text: 'const db = supabase.from("orders").realtime();', color: '#fde047' },
@@ -172,7 +172,7 @@ function TechSculptureRig({ scrollProgressRef }: StudioExperienceProps) {
       });
       cCtx.fillStyle = '#94a3b8';
       cCtx.font = '600 12px monospace';
-      cCtx.fillText('nexova-studio.tsx — Live Build', 74, 19);
+      cCtx.fillText('hencebuilt.tsx — Live Build', 74, 19);
 
       // Always keep at least 5 lines visible so the screen looks rich and alive immediately
       let remaining = 185 + (Math.floor(t * 26) % 210);
@@ -233,7 +233,7 @@ function TechSculptureRig({ scrollProgressRef }: StudioExperienceProps) {
       pCtx.fillRect(0, 0, 256, 74);
       pCtx.fillStyle = '#ffffff';
       pCtx.font = '700 18px sans-serif';
-      pCtx.fillText('NEXOVA APP', 20, 46);
+      pCtx.fillText('HENCEBUILT', 20, 46);
 
       // Animated notification bubbles
       const pulse = Math.sin(t * 2.5) * 4;
