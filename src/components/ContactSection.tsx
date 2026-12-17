@@ -84,7 +84,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-20 scroll-mt-14 bg-transparent px-4 pb-10 pt-10 text-white sm:px-10 sm:pt-12"
+      className="relative z-20 scroll-mt-14 bg-transparent px-4 pb-6 pt-6 text-white sm:px-10 sm:pb-10 sm:pt-12"
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Consistent Eyebrow — centered */}
@@ -144,7 +144,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-6 max-w-[560px] rounded-none border border-white/25 bg-[#140b08]/25 p-5 backdrop-blur-[5px] sm:p-6"
+          className="mx-auto mt-6 max-w-[560px] rounded-none border border-white/25 bg-[#140b08]/25 p-4 backdrop-blur-[5px] sm:p-6"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -299,6 +299,16 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
                   <li>
                     <a href="#pricing" className="transition hover:text-white">
                       Plans
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#blog" className="transition hover:text-white">
+                      Blog
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#faq" className="transition hover:text-white">
+                      FAQ
                     </a>
                   </li>
                   <li>

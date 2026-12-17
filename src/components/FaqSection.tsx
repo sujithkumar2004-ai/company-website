@@ -99,7 +99,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative z-20 scroll-mt-14 px-4 pb-8 pt-6 sm:px-10">
+    <section id="faq" className="relative z-20 scroll-mt-14 px-4 pb-6 pt-4 sm:px-10 sm:pb-8 sm:pt-6">
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Compact Centered Header */}
         <div className="flex flex-col items-center justify-center gap-1 border-b border-white/15 pb-3 text-center">
@@ -117,7 +117,7 @@ export function FaqSection() {
             <span className="h-[2px] w-7 bg-[#ea580c]" />
           </motion.div>
 
-          <h2 className="mt-1 flex flex-wrap justify-center gap-x-2.5 text-center font-syne text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:text-4xl">
+          <h2 className="mt-1 flex flex-wrap justify-center gap-x-2 text-center font-syne text-xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:gap-x-2.5 sm:text-4xl">
             <span>FREQUENTLY ASKED</span>
             <span className="text-gradient-machine">QUESTIONS</span>
           </h2>
@@ -140,7 +140,7 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left"
+                  className="flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 text-left sm:gap-3 sm:px-4"
                 >
                   <div className="flex items-baseline gap-2.5">
                     <span className="font-mono-hud text-[11px] font-semibold tracking-[0.14em] text-[#fde6c4]">
@@ -202,7 +202,7 @@ export function FaqSection() {
             href="https://wa.me/919233272501"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-none bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-none bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white sm:w-auto"
           >
             Book a Free Consultation
             <ArrowUpRight className="h-3.5 w-3.5" />

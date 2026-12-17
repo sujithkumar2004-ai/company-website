@@ -67,7 +67,7 @@ function CardIcon({ type }: { type: BlogLinkCard['icon'] }) {
 
 export function BlogSection() {
   return (
-    <section id="blog" className="relative z-20 scroll-mt-16 px-4 pb-16 pt-10 sm:px-10">
+    <section id="blog" className="relative z-20 scroll-mt-16 px-4 pb-8 pt-6 sm:px-10 sm:pb-16 sm:pt-10">
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Centered Section Header */}
         <div className="flex flex-col items-center justify-center gap-2 border-b border-white/15 pb-5 text-center">
@@ -85,14 +85,14 @@ export function BlogSection() {
             <span className="h-[2px] w-8 bg-[#ea580c]" />
           </motion.div>
 
-          <h2 className="mt-2 flex flex-wrap justify-center gap-x-3 text-center font-syne text-3xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl">
+          <h2 className="mt-2 flex flex-wrap justify-center gap-x-2.5 text-center font-syne text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:gap-x-3 sm:text-5xl">
             <span>FEATURED</span>
             <span className="text-gradient-machine">BLOGS</span>
           </h2>
         </div>
 
         {/* 3 Rich Link-Preview Cards */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {BLOG_LINKS.map((item, idx) => (
             <motion.a
               key={item.url}
@@ -108,7 +108,7 @@ export function BlogSection() {
             >
               {/* Top Preview Banner — Real Article Thumbnail with Gradient Fallback */}
               <div
-                className={`relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${item.gradient}`}
+                className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br sm:h-48 ${item.gradient}`}
               >
                 <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#fde6c4]/95 shadow-[0_14px_30px_rgba(0,0,0,0.3)]">
                   <CardIcon type={item.icon} />
@@ -137,9 +137,9 @@ export function BlogSection() {
               </div>
 
               {/* Card Title, Description & Domain */}
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                 <div>
-                  <h3 className="font-syne text-lg font-bold leading-snug text-white transition group-hover:text-[#fde6c4]">
+                  <h3 className="font-syne text-base font-bold leading-snug text-white transition group-hover:text-[#fde6c4] sm:text-lg">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">

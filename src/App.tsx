@@ -78,15 +78,15 @@ export default function App() {
 
       <Navbar isDarkSection={true} />
 
-      {/* 01 / HERO SECTION — Cinematic Full-Screen 3D + Mixed-Type Editorial Centerpiece + Interactive Bottom Dock */}
-      <section className="relative z-20 flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-7 pt-20 sm:px-10 sm:pt-24">
+      {/* 01 / HERO SECTION — Full viewport height so About Us never peeks in on Home */}
+      <section className="relative z-20 flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pb-6 pt-20 sm:px-10 sm:pb-7 sm:pt-24">
         {/* Subtle Giant Ghost Watermark behind the 3D Sculpture */}
         <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center font-syne text-[16vw] font-extrabold uppercase leading-none tracking-[-0.05em] text-white/[0.025]">
           HENCEBUILT
         </div>
 
         {/* Centered Editorial Block */}
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-start pt-4 text-center lg:justify-center lg:pt-0">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center text-center">
           <div className="max-w-3xl">
             {/* Consistent Eyebrow */}
             <motion.div
@@ -104,7 +104,7 @@ export default function App() {
             </motion.div>
 
             {/* Consistent Uppercase Syne Headline */}
-            <h1 className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 font-syne text-3xl font-bold uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.75rem]">
+            <h1 className="mt-3 flex flex-wrap justify-center gap-x-2.5 gap-y-1 font-syne text-[1.7rem] font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:mt-4 sm:gap-x-3 sm:text-5xl lg:text-[3.75rem]">
               {['YOUR', 'CONTENT', 'DESERVES', 'A'].map((word, i) => (
                 <motion.span
                   key={word}
@@ -141,43 +141,27 @@ export default function App() {
               Websites, Apps &amp; Automation — All Under One Roof.
             </motion.p>
 
-            {/* Desktop Action Dock (hidden on mobile so button sits below the 3D animation) */}
+            {/* Action Dock — sits right below subtitle on both mobile and desktop */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="mt-7 hidden flex-wrap items-center justify-center gap-3 lg:flex"
+              className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7"
             >
               <a
                 href="#pricing"
-                className="bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white"
+                className="bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#140b08] shadow-lg transition hover:bg-[#ea580c] hover:text-white"
               >
                 Explore Plans →
               </a>
             </motion.div>
           </div>
         </div>
-
-        {/* Mobile Bottom Action Button — sits cleanly below the 3D animation image */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-auto flex justify-center pb-2 lg:hidden"
-        >
-          <a
-            href="#pricing"
-            className="bg-white px-6 py-3 font-syne text-xs font-bold uppercase tracking-[0.14em] text-[#140b08] shadow-lg transition hover:bg-[#ea580c] hover:text-white"
-          >
-            Explore Plans →
-          </a>
-        </motion.div>
       </section>
 
       {/* 02 / ABOUT US SECTION — Compact & Balanced */}
-      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8">
+      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-6 pt-4 sm:px-10 sm:pb-10 sm:pt-8">
         <div className="mx-auto max-w-[1280px]">
           <motion.div
             initial={{ opacity: 0, y: -12 }}
@@ -193,7 +177,7 @@ export default function App() {
             <span className="h-[2px] w-8 bg-[#ea580c]" />
           </motion.div>
 
-          <h2 className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center font-syne text-xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-white sm:text-3xl lg:text-4xl">
+          <h2 className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center font-syne text-lg font-bold uppercase leading-[1.2] tracking-[-0.02em] text-white sm:gap-x-3 sm:gap-y-1.5 sm:text-3xl lg:text-4xl">
             {['SOFTWARE DEVELOPMENT', 'WEBSITES IN 2–7 DAYS', 'MOBILE APPS'].map((item, i) => (
               <motion.span
                 key={item}
@@ -222,7 +206,7 @@ export default function App() {
             ))}
           </h2>
 
-          <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
+          <div className="mt-5 grid items-end gap-5 sm:mt-8 sm:gap-8 lg:grid-cols-12">
             {/* Bottom-Left Editorial Delivery Callout + Animated Typewriter Ticker */}
             <motion.div
               initial={{ opacity: 0, x: -48 }}
@@ -260,8 +244,8 @@ export default function App() {
               transition={{ duration: 0.8, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7"
             >
-              <div className="rounded-none border border-white/20 bg-transparent p-6 backdrop-blur-[6px] sm:p-8">
-                <p className="text-base font-medium leading-relaxed text-white drop-shadow-[0_2px_14px_rgba(2,3,12,0.98)] sm:text-lg">
+              <div className="rounded-none border border-white/20 bg-transparent p-4 backdrop-blur-[6px] sm:p-8">
+                <p className="text-sm font-medium leading-relaxed text-white drop-shadow-[0_2px_14px_rgba(2,3,12,0.98)] sm:text-lg">
                   At <span className="font-bold text-[#fde6c4]">HenceBuilt</span>, we build{' '}
                   <span className="font-bold text-white">
                     custom software, professional websites, mobile apps and intelligent business
