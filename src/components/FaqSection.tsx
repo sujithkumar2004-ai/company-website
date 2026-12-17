@@ -99,7 +99,10 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative z-20 scroll-mt-14 px-4 pb-6 pt-4 sm:px-10 sm:pb-8 sm:pt-6">
+    <section
+      id="faq"
+      className="relative z-20 scroll-mt-14 px-4 pb-6 pt-4 sm:px-10 sm:pb-8 sm:pt-6 lg:flex lg:min-h-[calc(100vh-3.5rem)] lg:flex-col lg:justify-center"
+    >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Compact Centered Header */}
         <div className="flex flex-col items-center justify-center gap-1 border-b border-white/15 pb-3 text-center">

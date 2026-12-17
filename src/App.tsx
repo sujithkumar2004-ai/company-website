@@ -98,14 +98,14 @@ export default function App() {
             >
               <span className="h-[2px] w-8 bg-[#ea580c]" />
               <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
-                From Ideas To Business
+                For Creators &amp; Businesses
               </span>
               <span className="h-[2px] w-8 bg-[#ea580c]" />
             </motion.div>
 
             {/* Consistent Uppercase Syne Headline */}
             <h1 className="mt-3 flex flex-wrap justify-center gap-x-2.5 gap-y-1 font-syne text-[1.7rem] font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:mt-4 sm:gap-x-3 sm:text-5xl lg:text-[3.75rem]">
-              {['YOUR', 'CONTENT', 'DESERVES', 'A'].map((word, i) => (
+              {['GIVE', 'YOUR', 'WORK', 'A', 'HOME'].map((word, i) => (
                 <motion.span
                   key={word}
                   initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
@@ -117,18 +117,15 @@ export default function App() {
                   {word}
                 </motion.span>
               ))}
-              {['HOME', 'OF', 'ITS', 'OWN'].map((word, i) => (
-                <motion.span
-                  key={word}
-                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: (i + 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-gradient-machine inline-block"
-                >
-                  {word}
-                </motion.span>
-              ))}
+              <motion.span
+                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="text-gradient-machine inline-block"
+              >
+                ONLINE.
+              </motion.span>
             </h1>
 
             <motion.p
@@ -138,7 +135,8 @@ export default function App() {
               transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto mt-4 max-w-xl font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
             >
-              Websites, Apps &amp; Automation — All Under One Roof.
+              We build websites and apps where customers can browse your work, book a service or
+              place an order. We also automate the follow-up.
             </motion.p>
 
             {/* Action Dock — sits right below subtitle on both mobile and desktop */}
@@ -155,14 +153,35 @@ export default function App() {
               >
                 Explore Plans →
               </a>
+              <a
+                href="https://wa.me/919233272501"
+                target="_blank"
+                rel="noreferrer"
+                className="border border-white/25 bg-[#140b08]/40 px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:border-[#ea580c] hover:bg-[#ea580c]"
+              >
+                Chat on WhatsApp ↗
+              </a>
             </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.52 }}
+              className="mt-4 font-mono-hud text-xs tracking-wide text-slate-300/90"
+            >
+              Website delivery in 2–7 days, depending on scope.
+            </motion.p>
           </div>
         </div>
       </section>
 
-      {/* 02 / ABOUT US SECTION — Compact & Balanced */}
-      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-6 pt-4 sm:px-10 sm:pb-10 sm:pt-8">
-        <div className="mx-auto max-w-[1280px]">
+      {/* 02 / ABOUT US SECTION — Full viewport on mobile & desktop so Plans never peeks in */}
+      <section
+        id="about"
+        className="relative z-20 flex min-h-[calc(100svh-4rem)] scroll-mt-16 flex-col justify-center px-4 pb-10 pt-8 sm:px-10"
+      >
+        <div className="mx-auto w-full max-w-[1280px]">
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -177,31 +196,29 @@ export default function App() {
             <span className="h-[2px] w-8 bg-[#ea580c]" />
           </motion.div>
 
-          <h2 className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center font-syne text-lg font-bold uppercase leading-[1.2] tracking-[-0.02em] text-white sm:gap-x-3 sm:gap-y-1.5 sm:text-3xl lg:text-4xl">
-            {['SOFTWARE DEVELOPMENT', 'WEBSITES IN 2–7 DAYS', 'MOBILE APPS'].map((item, i) => (
+          <h2 className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-syne text-2xl font-bold uppercase leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
+            {['WE', 'BUILD.', 'WE', 'AUTOMATE.'].map((word, i) => (
               <motion.span
-                key={item}
+                key={`${word}-${i}`}
                 initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
                 whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: false, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-3"
+                transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
               >
-                <span>{item}</span>
-                <span className="h-1.5 w-1.5 bg-[#ea580c]" />
+                {word}
               </motion.span>
             ))}
-            {['AI & N8N AUTOMATION', 'BUSINESS CONSULTING'].map((item, i) => (
+            {['YOU', 'GROW.'].map((word, i) => (
               <motion.span
-                key={item}
+                key={`hl-${word}-${i}`}
                 initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
                 whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: false, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: (i + 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-3"
+                transition={{ duration: 0.55, delay: (i + 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className="text-gradient-machine inline-block"
               >
-                <span className="text-gradient-machine">{item}</span>
-                {i === 0 && <span className="h-1.5 w-1.5 bg-[#f59e0b]" />}
+                {word}
               </motion.span>
             ))}
           </h2>
@@ -258,20 +275,16 @@ export default function App() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  {[
-                    'SOFTWARE DEVELOPMENT',
-                    'WEBSITES IN 2–7 DAYS',
-                    'MOBILE APPS',
-                    'AI & N8N AUTOMATION',
-                    'BUSINESS CONSULTING',
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-none border border-white/25 bg-[#02030c]/35 px-3.5 py-1.5 font-syne text-[11px] font-bold tracking-[0.1em] text-white drop-shadow-[0_1px_6px_rgba(2,3,12,0.95)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {['Websites', 'Software', 'Mobile Apps', 'AI Automation', 'Consulting'].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-none border border-white/25 bg-[#02030c]/35 px-3.5 py-1.5 font-syne text-[11px] font-bold uppercase tracking-[0.1em] text-white drop-shadow-[0_1px_6px_rgba(2,3,12,0.95)]"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
             </motion.div>

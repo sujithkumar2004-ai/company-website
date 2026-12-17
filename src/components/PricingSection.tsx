@@ -104,7 +104,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative z-20 scroll-mt-14 px-4 pb-6 pt-4 sm:px-10 sm:pb-10 sm:pt-6"
+      className="relative z-20 scroll-mt-14 px-4 pb-6 pt-4 sm:px-10 sm:pb-10 sm:pt-6 lg:flex lg:min-h-[calc(100vh-3.5rem)] lg:flex-col lg:justify-center"
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Centered Editorial Header Row — fits cleanly inside 1 viewport */}
@@ -153,8 +153,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           </div>
         </div>
 
-        {/* 4 Compact, Sharp-Cornered Plan Cards — fit cleanly on one single screen */}
-        <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {/* 4 Compact, Sharp-Cornered Plan Cards — compact on mobile, side-by-side on desktop */}
+        <div className="mt-4 grid items-stretch gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => (
             <motion.div
               key={tier.name}
@@ -162,7 +162,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className={`group flex flex-col justify-between rounded-none border p-4 backdrop-blur-[8px] transition duration-300 hover:-translate-y-1 sm:p-5 ${
+              className={`group flex flex-col justify-between rounded-none border p-3.5 backdrop-blur-[8px] transition duration-300 hover:-translate-y-1 sm:p-5 ${
                 tier.popular
                   ? 'border-[#ea580c]/75 bg-[#1e100a]/70 shadow-[0_16px_45px_rgba(194,65,12,0.28)]'
                   : 'border-white/20 bg-[#140b08]/55'
@@ -170,7 +170,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-syne text-lg font-bold uppercase tracking-tight text-white">
+                  <h3 className="font-syne text-base font-bold uppercase tracking-tight text-white sm:text-lg">
                     {tier.name}
                   </h3>
                   {tier.popular && (
@@ -179,16 +179,16 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 font-serif-editorial text-xs italic text-slate-300">
+                <p className="mt-0.5 font-serif-editorial text-[11px] italic text-slate-300 sm:text-xs">
                   {tier.subtitle}
                 </p>
 
                 {/* Compact Features List */}
-                <ul className="mt-3 space-y-1.5 border-t border-white/15 pt-3">
+                <ul className="mt-2.5 space-y-1 border-t border-white/15 pt-2.5 sm:mt-3 sm:space-y-1.5 sm:pt-3">
                   {tier.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-xs leading-snug text-white"
+                      className="flex items-start gap-1.5 text-[11px] leading-snug text-white sm:gap-2 sm:text-xs"
                     >
                       <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#f59e0b]" />
                       <span>{feature}</span>
@@ -198,11 +198,11 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </div>
 
               {/* Sharp Square Action Row */}
-              <div className="mt-4 flex items-center justify-between gap-2 pt-1">
+              <div className="mt-3 flex items-center justify-between gap-2 pt-1 sm:mt-4">
                 <a
                   href="#contact"
                   onClick={() => onSelectPlan(tier.selectValue)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none bg-white px-3.5 py-2 font-syne text-[10px] font-bold uppercase tracking-[0.12em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none bg-white px-3 py-1.5 font-syne text-[10px] font-bold uppercase tracking-[0.12em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white sm:px-3.5 sm:py-2"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   Enquiry

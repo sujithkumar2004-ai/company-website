@@ -92,7 +92,7 @@ export function BlogSection() {
         </div>
 
         {/* 3 Rich Link-Preview Cards */}
-        <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-3.5 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {BLOG_LINKS.map((item, idx) => (
             <motion.a
               key={item.url}
@@ -108,9 +108,9 @@ export function BlogSection() {
             >
               {/* Top Preview Banner — Real Article Thumbnail with Gradient Fallback */}
               <div
-                className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br sm:h-48 ${item.gradient}`}
+                className={`relative flex h-32 items-center justify-center overflow-hidden bg-gradient-to-br sm:h-48 ${item.gradient}`}
               >
-                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#fde6c4]/95 shadow-[0_14px_30px_rgba(0,0,0,0.3)]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fde6c4]/95 shadow-[0_14px_30px_rgba(0,0,0,0.3)] sm:h-20 sm:w-20">
                   <CardIcon type={item.icon} />
                 </div>
                 <img
@@ -125,29 +125,31 @@ export function BlogSection() {
               </div>
 
               {/* Dark Brand Strip below Banner */}
-              <div className="flex items-center justify-between bg-[#0a0604] px-4 py-2.5">
-                <div className="flex items-center gap-2 text-xs">
+              <div className="flex items-center justify-between bg-[#0a0604] px-3.5 py-2 sm:px-4 sm:py-2.5">
+                <div className="flex items-center gap-2 text-[11px] sm:text-xs">
                   <span className="font-syne font-bold text-white">{item.source}</span>
                   <span className="text-white/25">|</span>
-                  <span className="font-mono-hud text-[11px] text-slate-400">{item.tag}</span>
+                  <span className="font-mono-hud text-[10px] text-slate-400 sm:text-[11px]">
+                    {item.tag}
+                  </span>
                 </div>
-                <span className="rounded-sm bg-white px-2.5 py-1 font-syne text-[10px] font-bold text-[#140b08] transition group-hover:bg-[#ea580c] group-hover:text-white">
+                <span className="rounded-sm bg-white px-2 py-0.5 font-syne text-[9px] font-bold text-[#140b08] transition group-hover:bg-[#ea580c] group-hover:text-white sm:px-2.5 sm:py-1 sm:text-[10px]">
                   {item.ctaLabel}
                 </span>
               </div>
 
               {/* Card Title, Description & Domain */}
-              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+              <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
                 <div>
-                  <h3 className="font-syne text-base font-bold leading-snug text-white transition group-hover:text-[#fde6c4] sm:text-lg">
+                  <h3 className="font-syne text-sm font-bold leading-snug text-white transition group-hover:text-[#fde6c4] sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:mt-2.5 sm:text-sm">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3.5">
+                <div className="mt-3.5 flex items-center justify-between border-t border-white/10 pt-2.5 sm:mt-5 sm:pt-3.5">
                   <span className="truncate font-mono-hud text-xs text-[#fde6c4]/90 underline decoration-[#ea580c]/60 underline-offset-4">
                     {item.domain}
                   </span>
