@@ -58,11 +58,11 @@ export default function App() {
         <span className="absolute bottom-[12%] left-[12%] h-px w-48 -rotate-45 bg-gradient-to-r from-transparent via-[#818cf8]/35 to-transparent" />
       </div>
 
-      {/* Interactive Cursor Aurora Spotlight illuminating the cosmic grid */}
+      {/* Interactive Cursor Warm Copper-Gold Spotlight */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(56, 189, 248, 0.14), rgba(46, 59, 255, 0.06) 40%, transparent 72%)`,
+          background: `radial-gradient(520px circle at ${cursor.x}px ${cursor.y}px, rgba(245, 158, 11, 0.16), rgba(194, 65, 12, 0.08) 40%, transparent 72%)`,
         }}
       />
 
@@ -94,8 +94,8 @@ export default function App() {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-3"
             >
-              <span className="h-[2px] w-8 bg-[#2e3bff]" />
-              <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#93c5fd]">
+              <span className="h-[2px] w-8 bg-[#ea580c]" />
+              <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
                 From Ideas To Business
               </span>
             </motion.div>
@@ -148,7 +148,7 @@ export default function App() {
             >
               <a
                 href="#pricing"
-                className="bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#030510] transition hover:bg-[#2e3bff] hover:text-white"
+                className="bg-white px-5 py-2.5 font-syne text-[11px] font-bold uppercase tracking-[0.14em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white"
               >
                 Explore Plans →
               </a>
@@ -166,7 +166,7 @@ export default function App() {
         >
           <a
             href="#pricing"
-            className="bg-white px-6 py-3 font-syne text-xs font-bold uppercase tracking-[0.14em] text-[#030510] shadow-lg transition hover:bg-[#2e3bff] hover:text-white"
+            className="bg-white px-6 py-3 font-syne text-xs font-bold uppercase tracking-[0.14em] text-[#140b08] shadow-lg transition hover:bg-[#ea580c] hover:text-white"
           >
             Explore Plans →
           </a>
@@ -183,8 +183,8 @@ export default function App() {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-3"
           >
-            <span className="h-[2px] w-8 bg-[#2e3bff]" />
-            <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#93c5fd]">
+            <span className="h-[2px] w-8 bg-[#ea580c]" />
+            <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
               About Us
             </span>
           </motion.div>
@@ -225,7 +225,7 @@ export default function App() {
               transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="border-l-2 border-[#2e3bff] pl-4">
+              <div className="border-l-2 border-[#ea580c] pl-4">
                 <div className="font-syne text-3xl font-extrabold tracking-tight text-white">
                   24H
                 </div>
@@ -262,7 +262,7 @@ export default function App() {
                     automation
                   </span>
                   . From all-in-one tech services to lightning-fast{' '}
-                  <span className="font-bold text-[#93c5fd]">1-day delivery</span> for starter
+                  <span className="font-bold text-[#fde6c4]">1-day delivery</span> for starter
                   launches, we turn your ideas into working digital products without the wait.
                 </p>
 

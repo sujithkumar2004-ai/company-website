@@ -96,11 +96,11 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       ctx.fillStyle = '#050816';
       ctx.fillRect(0, 0, 640, 380);
 
-      // Subtle glowing top header bar
+      // Subtle glowing top header bar — Warm Copper & Champagne Gold
       const barGrad = ctx.createLinearGradient(0, 0, 640, 0);
-      barGrad.addColorStop(0, '#1e3a8a');
-      barGrad.addColorStop(0.5, '#2e3bff');
-      barGrad.addColorStop(1, '#0284c7');
+      barGrad.addColorStop(0, '#9a3412');
+      barGrad.addColorStop(0.5, '#c2410c');
+      barGrad.addColorStop(1, '#d97706');
       ctx.fillStyle = barGrad;
       ctx.fillRect(0, 0, 640, 36);
 
@@ -126,7 +126,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       });
 
       // Live bottom telemetry waveform
-      ctx.strokeStyle = '#38bdf8';
+      ctx.strokeStyle = '#fbbf24';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let x = 22; x <= 618; x += 8) {
@@ -139,36 +139,36 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
 
       // Top-Left Web Browser Satellite
       const wCtx = webCardTex.ctx;
-      wCtx.fillStyle = '#070c1f';
+      wCtx.fillStyle = '#140c09';
       wCtx.fillRect(0, 0, 320, 220);
-      wCtx.fillStyle = '#1e293b';
+      wCtx.fillStyle = '#291811';
       wCtx.fillRect(0, 0, 320, 26);
-      wCtx.fillStyle = '#38bdf8';
+      wCtx.fillStyle = '#fde6c4';
       wCtx.font = '700 11px monospace';
       wCtx.fillText('WEB • hencebuilt.in', 14, 17);
       for (let i = 0; i < 4; i++) {
         const bw = 90 + Math.abs(Math.sin(t * 1.6 + i)) * 160;
-        wCtx.fillStyle = i === 0 ? '#2e3bff' : '#38bdf8';
+        wCtx.fillStyle = i === 0 ? '#ea580c' : '#f59e0b';
         wCtx.fillRect(18, 48 + i * 38, bw, 18);
       }
       webCardTex.texture.needsUpdate = true;
 
       // Top-Right Mobile App Satellite
       const aCtx = appCardTex.ctx;
-      aCtx.fillStyle = '#070c1f';
+      aCtx.fillStyle = '#140c09';
       aCtx.fillRect(0, 0, 220, 380);
-      aCtx.fillStyle = '#2e3bff';
+      aCtx.fillStyle = '#c2410c';
       aCtx.fillRect(0, 0, 220, 58);
       aCtx.fillStyle = '#ffffff';
       aCtx.font = '700 15px monospace';
       aCtx.fillText('MOBILE APP', 18, 36);
       for (let i = 0; i < 3; i++) {
         const shift = Math.sin(t * 2 + i) * 3;
-        aCtx.fillStyle = '#111936';
+        aCtx.fillStyle = '#261710';
         aCtx.fillRect(16, 84 + i * 86 + shift, 188, 66);
-        aCtx.fillStyle = i === 0 ? '#4ade80' : '#38bdf8';
+        aCtx.fillStyle = i === 0 ? '#fde6c4' : '#f59e0b';
         aCtx.fillRect(28, 102 + i * 86 + shift, 74, 8);
-        aCtx.fillStyle = '#e2e8f0';
+        aCtx.fillStyle = '#fef3c7';
         aCtx.fillRect(28, 122 + i * 86 + shift, 140, 8);
       }
       appCardTex.texture.needsUpdate = true;
@@ -225,9 +225,11 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       const isMobile = vw < 768;
       const baseScale = vw < 480 ? 0.58 : vw < 768 ? 0.74 : vw < 1024 ? 0.92 : 1.12;
 
-      const targetX = isMobile ? 0 : 1.15 * (1 - s * 0.95);
-      const targetY = isMobile ? -0.62 * (1 - s) : -0.05 + s * 0.25;
-      const targetScale = baseScale * (1 - s * 0.18) + overdriveRef.current * 0.08;
+      const contactPull = THREE.MathUtils.smoothstep(s, 0.62, 0.92);
+      const targetX = isMobile ? 0 : 1.15 * (1 - s * 0.95) + contactPull * 1.45;
+      const targetY = isMobile ? -0.62 * (1 - s) : -0.05 + s * 0.2 - contactPull * 0.12;
+      const targetScale =
+        baseScale * (1 - s * 0.18 + contactPull * 0.16) + overdriveRef.current * 0.08;
 
       rootRef.current.position.x = THREE.MathUtils.lerp(rootRef.current.position.x, targetX, 0.06);
       rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, targetY, 0.06);
@@ -250,18 +252,18 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
 
   return (
     <group ref={rootRef}>
-      {/* 3-Axis Precision Gyroscopic Orbital Rings */}
+      {/* 3-Axis Precision Gyroscopic Orbital Rings — Warm Copper & Champagne Gold */}
       <mesh ref={ring1Ref} position={[0, 0.05, -0.35]}>
         <torusGeometry args={[2.35, 0.016, 16, 96]} />
-        <meshBasicMaterial color="#2e3bff" transparent opacity={0.55} />
+        <meshBasicMaterial color="#ea580c" transparent opacity={0.6} />
       </mesh>
       <mesh ref={ring2Ref} position={[0, 0.05, -0.35]}>
         <torusGeometry args={[1.98, 0.012, 16, 96]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0.5} />
+        <meshBasicMaterial color="#fde6c4" transparent opacity={0.55} />
       </mesh>
       <mesh ref={ring3Ref} position={[0, 0.05, -0.35]}>
         <torusGeometry args={[1.65, 0.009, 16, 96]} />
-        <meshBasicMaterial color="#818cf8" transparent opacity={0.42} />
+        <meshBasicMaterial color="#f59e0b" transparent opacity={0.48} />
       </mesh>
 
       {/* Centerpiece Floating 3D Holographic Live-Coding Terminal */}
@@ -324,23 +326,23 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
         </mesh>
       </Float>
 
-      {/* Satellite 3 (Bottom-Right): Glowing AI / n8n Neural Automation Core */}
+      {/* Satellite 3 (Bottom-Right): Glowing Copper-Gold Neural Automation Core */}
       <Float speed={2.6} rotationIntensity={0.4} floatIntensity={0.35}>
         <group position={[1.6, -1.08, 0.35]}>
           <mesh ref={neuralCoreRef}>
             <octahedronGeometry args={[0.32, 0]} />
             <meshPhysicalMaterial
-              color="#38bdf8"
-              emissive="#2e3bff"
+              color="#f59e0b"
+              emissive="#c2410c"
               emissiveIntensity={1.1}
               roughness={0.1}
-              metalness={0.3}
+              metalness={0.45}
               clearcoat={1}
             />
           </mesh>
           <mesh scale={1.45}>
             <icosahedronGeometry args={[0.32, 1]} />
-            <meshBasicMaterial color="#7dd3fc" wireframe transparent opacity={0.45} />
+            <meshBasicMaterial color="#fde6c4" wireframe transparent opacity={0.5} />
           </mesh>
         </group>
       </Float>
@@ -349,7 +351,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       {beamGeos.map((geo, idx) => (
         <group key={`beam-${idx}`}>
           <mesh geometry={geo}>
-            <meshBasicMaterial color={idx === 1 ? '#6366f1' : '#38bdf8'} transparent opacity={0.45} />
+            <meshBasicMaterial color={idx === 1 ? '#ea580c' : '#fbbf24'} transparent opacity={0.5} />
           </mesh>
           <mesh
             ref={(el) => {
@@ -357,7 +359,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
             }}
           >
             <sphereGeometry args={[0.048, 12, 12]} />
-            <meshBasicMaterial color="#bae6fd" />
+            <meshBasicMaterial color="#fef3c7" />
           </mesh>
         </group>
       ))}
@@ -365,7 +367,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       {/* Click-to-Overdrive Expanding Shockwave Ring */}
       <mesh ref={shockRef} position={[0, 0.05, -0.3]}>
         <ringGeometry args={[0.985, 1.0, 96]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#fde6c4" transparent opacity={0} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -379,20 +381,20 @@ export function StudioExperience({ scrollProgressRef }: StudioExperienceProps) {
         camera={{ position: [0, 0.15, 7.6], fov: 36 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <ambientLight intensity={0.9} color="#dbeafe" />
-        <directionalLight position={[-5, 7, 5]} intensity={2.0} color="#ffffff" />
-        <pointLight position={[-3, 2, 3]} intensity={1.8} color="#38bdf8" />
-        <pointLight position={[3, -2, 3]} intensity={1.8} color="#2e3bff" />
+        <ambientLight intensity={0.95} color="#ffedd5" />
+        <directionalLight position={[-5, 7, 5]} intensity={2.0} color="#fff7ed" />
+        <pointLight position={[-3, 2, 3]} intensity={1.8} color="#f59e0b" />
+        <pointLight position={[3, -2, 3]} intensity={1.8} color="#ea580c" />
 
         <Environment resolution={256}>
-          <Lightformer form="rect" intensity={2.2} position={[-4, 5, 4]} scale={[8, 4, 1]} color="#bae6fd" />
-          <Lightformer form="rect" intensity={1.8} position={[5, -3, 3]} scale={[6, 6, 1]} color="#2e3bff" />
+          <Lightformer form="rect" intensity={2.2} position={[-4, 5, 4]} scale={[8, 4, 1]} color="#fde6c4" />
+          <Lightformer form="rect" intensity={1.8} position={[5, -3, 3]} scale={[6, 6, 1]} color="#c2410c" />
         </Environment>
 
         <EngineeringCoreRig scrollProgressRef={scrollProgressRef} />
 
         <Stars radius={26} depth={38} count={750} factor={2.4} saturation={0.2} fade speed={1.1} />
-        <Sparkles count={40} scale={[9, 5.5, 4]} size={1.6} speed={0.4} opacity={0.5} color="#93c5fd" />
+        <Sparkles count={40} scale={[9, 5.5, 4]} size={1.6} speed={0.4} opacity={0.5} color="#fde6c4" />
       </Canvas>
     </div>
   );

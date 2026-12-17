@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { ArrowUp, CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowUp, CheckCircle2, Mail, MessageCircle, Send, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLogo } from './BrandLogo';
 
 interface ContactSectionProps {
@@ -87,40 +87,40 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
       className="relative z-20 scroll-mt-14 bg-transparent px-4 pb-10 pt-10 text-white sm:px-10 sm:pt-12"
     >
       <div className="mx-auto max-w-[1280px]">
-        {/* Consistent Eyebrow */}
+        {/* Consistent Eyebrow — pops up from center and glides to left */}
         <motion.div
-          initial={{ opacity: 0, x: -32 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: 120, scale: 0.9 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center gap-3"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-center gap-3 lg:justify-start"
         >
-          <span className="h-[2px] w-8 bg-[#2e3bff]" />
-          <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#93c5fd]">
+          <span className="h-[2px] w-8 bg-[#ea580c]" />
+          <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
             Free Consultation
           </span>
-          <span className="h-[2px] w-8 bg-[#2e3bff]" />
+          <span className="h-[2px] w-8 bg-[#ea580c]" />
         </motion.div>
 
-        {/* Consistent Animated Syne Headline */}
-        <h2 className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-3xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+        {/* Consistent Animated Syne Headline — pops up from center and glides to left */}
+        <h2 className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-3xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:justify-start lg:text-left lg:text-5xl xl:text-6xl">
           {['BOOK', 'A'].map((word, i) => (
             <motion.span
               key={word}
-              initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
-              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, x: 160, scale: 0.88, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
               viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block text-white"
             >
               {word}
             </motion.span>
           ))}
           <motion.span
-            initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, x: 180, scale: 0.88, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="text-gradient-machine inline-block"
           >
             CONSULTATION
@@ -128,122 +128,142 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
         </h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 140, scale: 0.92 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-2.5 max-w-xl text-center font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
+          transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-2.5 max-w-xl text-center font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg lg:mx-0 lg:text-left"
         >
           Tell us how your business works today — we&apos;ll map out the right website, app, or
           automation plan together.
         </motion.p>
 
-        {/* Centered Consulting Form */}
+        {/* Left-Aligned Consulting Form on Desktop so 3D Animation shines on the right */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-6 max-w-2xl rounded-none border border-white/20 bg-[#02030c]/65 p-5 backdrop-blur-[8px] sm:p-7"
+          className="mx-auto mt-6 max-w-[560px] rounded-none border border-white/20 bg-[#140b08]/65 p-5 backdrop-blur-[8px] sm:p-6 lg:mx-0"
         >
-          {submitted ? (
-            <div className="py-8 text-center">
-              <CheckCircle2 className="mx-auto h-11 w-11 text-[#38bdf8]" />
-              <h3 className="mt-4 font-syne text-2xl font-bold uppercase text-white">
-                Consultation Request Sent
-              </h3>
-              <p className="mt-2 font-serif-editorial text-base italic text-slate-300">
-                Thanks, {name || 'friend'}. We&apos;ve received your details and will reach out
-                shortly — or message us directly below.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={buildFormWhatsAppHref()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-none bg-white px-6 py-3 font-syne text-xs font-bold uppercase tracking-[0.12em] text-[#030510] transition hover:bg-[#2e3bff] hover:text-white"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Confirm on WhatsApp
-                </a>
-                <a
-                  href={buildFormMailtoHref()}
-                  className="inline-flex items-center gap-2 rounded-none border border-white/25 px-5 py-3 font-syne text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-[#2e3bff] hover:bg-[#2e3bff]/20"
-                >
-                  <Mail className="h-4 w-4" />
-                  Send via Email
-                </a>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="font-syne text-xs font-bold uppercase tracking-[0.2em] text-[#fde6c4]">
+                Project Consultation
+              </span>
+              <span className="font-mono-hud text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                1-on-1 with HenceBuilt
+              </span>
+            </div>
+
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your Name *"
+                className="w-full rounded-none border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#ea580c]"
+              />
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Phone Number *"
+                className="w-full rounded-none border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#ea580c]"
+              />
+            </div>
+
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email Address *"
+              className="w-full rounded-none border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#ea580c]"
+            />
+
+            <textarea
+              rows={3}
+              required
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Tell us about your business, what you want to build (website, app, or automation), and your timeline..."
+              className="w-full rounded-none border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#ea580c]"
+            />
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-none bg-white px-5 py-3 font-syne text-xs font-bold uppercase tracking-[0.16em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white disabled:opacity-60"
+            >
+              <Send className="h-3.5 w-3.5" />
+              {submitting ? 'Sending Request...' : 'Request Free Consultation'}
+            </button>
+          </form>
+        </motion.div>
+
+        {/* Big Centered Confirmation Pop-Up Modal */}
+        <AnimatePresence>
+          {submitted && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#030510]/85 px-4 backdrop-blur-md"
+              onClick={() => setSubmitted(false)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 12 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-xl border border-[#ea580c]/70 bg-[#160c08] p-8 text-center shadow-[0_0_80px_rgba(234,88,12,0.35)] sm:p-12"
+              >
                 <button
                   type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setQuestion('');
-                  }}
-                  className="px-4 py-2.5 font-mono-hud text-[11px] uppercase tracking-[0.14em] text-slate-400 transition hover:text-white"
+                  aria-label="Close popup"
+                  onClick={() => setSubmitted(false)}
+                  className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-white/15 text-slate-300 transition hover:border-white hover:text-white"
                 >
-                  New Request
+                  <X className="h-4 w-4" />
                 </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                <span className="font-syne text-xs font-bold uppercase tracking-[0.2em] text-[#93c5fd]">
-                  Project Consultation
-                </span>
-                <span className="font-mono-hud text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                  1-on-1 with HenceBuilt
-                </span>
-              </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your Name *"
-                  className="w-full rounded-none border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#2e3bff]"
-                />
-                <input
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Phone Number *"
-                  className="w-full rounded-none border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#2e3bff]"
-                />
-              </div>
+                <CheckCircle2 className="mx-auto h-14 w-14 text-[#f59e0b]" />
 
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Address *"
-                className="w-full rounded-none border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#2e3bff]"
-              />
+                <h3 className="mt-5 font-syne text-3xl font-extrabold uppercase leading-tight tracking-tight text-gradient-machine sm:text-4xl">
+                  Consultation Request Sent
+                </h3>
 
-              <textarea
-                rows={3}
-                required
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Tell us about your business, what you want to build (website, app, or automation), and your timeline..."
-                className="w-full rounded-none border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#2e3bff]"
-              />
+                <p className="mx-auto mt-3 max-w-md font-serif-editorial text-lg italic leading-relaxed text-slate-200 sm:text-xl">
+                  Thanks, <span className="text-white">{name || 'friend'}</span>. We&apos;ve
+                  received your details and will reach out shortly — or message us directly below.
+                </p>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-none bg-white px-6 py-3.5 font-syne text-xs font-bold uppercase tracking-[0.16em] text-[#030510] transition hover:bg-[#2e3bff] hover:text-white disabled:opacity-60"
-              >
-                <Send className="h-3.5 w-3.5" />
-                {submitting ? 'Sending Request...' : 'Request Free Consultation'}
-              </button>
-            </form>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <a
+                    href={buildFormWhatsAppHref()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-none bg-white px-6 py-3.5 font-syne text-xs font-bold uppercase tracking-[0.14em] text-[#030510] transition hover:bg-[#2e3bff] hover:text-white sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Confirm on WhatsApp
+                  </a>
+                  <a
+                    href={buildFormMailtoHref()}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-none border border-white/25 px-6 py-3.5 font-syne text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:border-[#2e3bff] hover:bg-[#2e3bff]/20 sm:w-auto"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Send via Email
+                  </a>
+                </div>
+              </motion.div>
+            </motion.div>
           )}
-        </motion.div>
+        </AnimatePresence>
 
         {/* Full Architectural Footer — transparent on all screen sizes */}
         <footer className="mt-14 border-t border-white/15 pt-10 sm:mt-20 sm:pt-12">

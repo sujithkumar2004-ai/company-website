@@ -63,7 +63,7 @@ export function Navbar({ isDarkSection }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#2e3bff] via-[#38bdf8] to-[#93c5fd] shadow-[0_0_12px_rgba(56,189,248,0.85)]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#fde6c4] shadow-[0_0_12px_rgba(245,158,11,0.85)]"
                   />
                 )}
               </motion.a>

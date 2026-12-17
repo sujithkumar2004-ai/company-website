@@ -100,8 +100,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-3"
             >
-              <span className="h-[2px] w-8 bg-[#2e3bff]" />
-              <span className="font-syne text-[11px] font-bold uppercase tracking-[0.26em] text-[#93c5fd]">
+              <span className="h-[2px] w-8 bg-[#ea580c]" />
+              <span className="font-syne text-[11px] font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
                 Plans &amp; Pricing
               </span>
             </motion.div>
@@ -156,8 +156,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
               className={`group flex flex-col justify-between rounded-none border p-4 backdrop-blur-[8px] transition duration-300 hover:-translate-y-1 sm:p-5 ${
                 tier.popular
-                  ? 'border-[#2e3bff]/70 bg-[#060b1d]/65 shadow-[0_16px_45px_rgba(46,59,255,0.2)]'
-                  : 'border-white/20 bg-[#02030c]/50'
+                  ? 'border-[#ea580c]/75 bg-[#1e100a]/70 shadow-[0_16px_45px_rgba(194,65,12,0.28)]'
+                  : 'border-white/20 bg-[#140b08]/55'
               }`}
             >
               <div>
@@ -166,7 +166,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     {tier.index}
                   </span>
                   {tier.popular && (
-                    <span className="rounded-none bg-[#2e3bff] px-2 py-0.5 font-syne text-[9px] font-bold uppercase tracking-[0.14em] text-white">
+                    <span className="rounded-none bg-[#ea580c] px-2 py-0.5 font-syne text-[9px] font-bold uppercase tracking-[0.14em] text-white">
                       Popular
                     </span>
                   )}
@@ -184,7 +184,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <div className="font-mono-hud text-2xl font-bold tracking-tight text-gradient-machine">
                     {tier.price}
                   </div>
-                  <div className="mt-0.5 font-mono-hud text-[10px] font-medium text-[#93c5fd]">
+                  <div className="mt-0.5 font-mono-hud text-[10px] font-medium text-[#fde6c4]">
                     {tier.maintenance}
                   </div>
                 </div>
@@ -196,7 +196,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       key={feature}
                       className="flex items-start gap-2 text-xs leading-snug text-white"
                     >
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#7e8bff]" />
+                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#f59e0b]" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -218,7 +218,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   href="#contact"
                   onClick={() => onSelectPlan(tier.selectValue)}
                   aria-label={`Enquire about ${tier.name}`}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-white/25 text-white transition group-hover:border-[#2e3bff] group-hover:bg-[#2e3bff]"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-white/25 text-white transition group-hover:border-[#ea580c] group-hover:bg-[#ea580c]"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
