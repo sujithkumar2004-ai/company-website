@@ -7,70 +7,72 @@ interface StudioExperienceProps {
   scrollProgressRef: React.MutableRefObject<number>;
 }
 
-function makeCanvasTexture(width: number, height: number) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d')!;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return { canvas, ctx, texture };
+interface CubeMeta {
+  basePos: [number, number, number];
+  isCore: boolean;
+  isAccent: boolean;
+  isGold: boolean;
+  phase: number;
 }
 
-const TERMINAL_LOGS = [
-  { prefix: '$', text: ' hencebuilt init --client=growth', color: '#38bdf8' },
-  { prefix: '✓', text: ' 3D responsive web built (180ms)', color: '#4ade80' },
-  { prefix: '✓', text: ' Mobile app + Supabase synced', color: '#4ade80' },
-  { prefix: '⚡', text: ' WhatsApp API & n8n flows active', color: '#facc15' },
-  { prefix: '→', text: ' Deploying to hencebuilt.in edge...', color: '#93c5fd' },
-  { prefix: '●', text: ' LIVE • 99.98% UPTIME • 24H SHIP', color: '#a5b4fc' },
+const ORBIT_CUBES = [
+  { pos: [-2.15, 1.15, 0.35] as [number, number, number], size: 0.34, color: '#ea580c', speed: 2.1 },
+  { pos: [2.2, 0.95, -0.15] as [number, number, number], size: 0.28, color: '#fde6c4', speed: 2.5 },
+  { pos: [1.85, -1.25, 0.45] as [number, number, number], size: 0.38, color: '#1c120d', speed: 1.9 },
+  { pos: [-1.85, -1.1, 0.25] as [number, number, number], size: 0.24, color: '#f59e0b', speed: 2.8 },
+  { pos: [0.25, 2.05, -0.35] as [number, number, number], size: 0.22, color: '#c2410c', speed: 2.3 },
+  { pos: [-0.35, -2.0, -0.2] as [number, number, number], size: 0.26, color: '#fde6c4', speed: 2.0 },
 ];
 
 /**
- * Brand-New 3D Design: "The HenceBuilt Engineering Core"
- * - 3-Axis Precision Gyroscopic Rings spinning around a floating 3D Live-Coding Holographic Terminal
- * - 3 Connected Glass Satellites (Web Browser, Mobile App, AI/n8n Neural Core) linked by live data beams
- * - Interactive mouse 3D tilt, click-to-overdrive pulse, and smooth scroll choreography
+ * 3D Kinetic Cube Matrix:
+ * - 3x3x3 interlocking matte espresso, terracotta copper & champagne gold cubes that breathe & twist
+ * - Glowing molten copper core cube visible inside as the matrix expands
+ * - Crisp champagne-gold wireframe outer cage + 3-axis precision orbital rings + 6 floating mini-cubes
+ * - Interactive mouse 3D tilt, click-to-overdrive pulse, and responsive Hero / Contact framing
  */
-function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
+function KineticCubeRig({ scrollProgressRef }: StudioExperienceProps) {
   const rootRef = useRef<THREE.Group>(null);
+  const clusterRef = useRef<THREE.Group>(null);
+  const cageRef = useRef<THREE.LineSegments>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
-  const ring3Ref = useRef<THREE.Mesh>(null);
-  const neuralCoreRef = useRef<THREE.Mesh>(null);
   const shockRef = useRef<THREE.Mesh>(null);
-  const pulseRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const cubeRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const orbitRefs = useRef<(THREE.Mesh | null)[]>([]);
 
   const smoothScroll = useRef(0);
   const overdriveRef = useRef(0);
   const shockP = useRef(1);
-  const lastDraw = useRef(0);
 
-  const terminalTex = useMemo(() => makeCanvasTexture(640, 380), []);
-  const webCardTex = useMemo(() => makeCanvasTexture(320, 220), []);
-  const appCardTex = useMemo(() => makeCanvasTexture(220, 380), []);
+  // Build 3x3x3 cube grid metadata
+  const cubes = useMemo<CubeMeta[]>(() => {
+    const list: CubeMeta[] = [];
+    const spacing = 0.62;
+    let idx = 0;
+    for (let x = -1; x <= 1; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          const isCore = x === 0 && y === 0 && z === 0;
+          const distSum = Math.abs(x) + Math.abs(y) + Math.abs(z);
+          list.push({
+            basePos: [x * spacing, y * spacing, z * spacing],
+            isCore,
+            isAccent: !isCore && (idx % 5 === 0 || (distSum === 3 && (x + y + z) % 2 !== 0)),
+            isGold: !isCore && distSum === 2 && idx % 3 === 0,
+            phase: (x * 0.7 + y * 1.1 + z * 0.9) * 1.15,
+          });
+          idx++;
+        }
+      }
+    }
+    return list;
+  }, []);
 
-  // Live fiber-optic curves linking Center Terminal to the 3 Satellites
-  const { beamGeos, curves } = useMemo(() => {
-    const c1 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.75, 0.2, 0.1),
-      new THREE.Vector3(-1.35, 0.95, 0.25),
-      new THREE.Vector3(-1.85, 1.15, 0.15),
-    ]);
-    const c2 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.75, 0.2, 0.1),
-      new THREE.Vector3(1.42, 0.85, 0.3),
-      new THREE.Vector3(1.92, 0.92, 0.25),
-    ]);
-    const c3 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.45, -0.45, 0.2),
-      new THREE.Vector3(1.15, -0.95, 0.45),
-      new THREE.Vector3(1.58, -1.08, 0.35),
-    ]);
-    return {
-      curves: [c1, c2, c3],
-      beamGeos: [c1, c2, c3].map((c) => new THREE.TubeGeometry(c, 32, 0.011, 8, false)),
-    };
+  const cageEdgesGeo = useMemo(() => {
+    const box = new THREE.BoxGeometry(2.35, 2.35, 2.35);
+    return new THREE.EdgesGeometry(box);
   }, []);
 
   useEffect(() => {
@@ -87,94 +89,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
 
-    // 1. Live-animated Terminal, Web & App textures (~14 fps)
-    if (t - lastDraw.current > 0.07) {
-      lastDraw.current = t;
-
-      // Center Live Holographic Terminal
-      const ctx = terminalTex.ctx;
-      ctx.fillStyle = '#050816';
-      ctx.fillRect(0, 0, 640, 380);
-
-      // Subtle glowing top header bar — Warm Copper & Champagne Gold
-      const barGrad = ctx.createLinearGradient(0, 0, 640, 0);
-      barGrad.addColorStop(0, '#9a3412');
-      barGrad.addColorStop(0.5, '#c2410c');
-      barGrad.addColorStop(1, '#d97706');
-      ctx.fillStyle = barGrad;
-      ctx.fillRect(0, 0, 640, 36);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 13px monospace';
-      ctx.fillText('HENCEBUILT // LIVE ENGINEERING CORE v2.6', 18, 23);
-
-      // Live typing terminal output
-      let charsLeft = 110 + (Math.floor(t * 28) % 210);
-      ctx.font = '500 16px monospace';
-      TERMINAL_LOGS.forEach((line, idx) => {
-        const y = 76 + idx * 42;
-        ctx.fillStyle = line.color;
-        const full = line.prefix + line.text;
-        const vis = Math.max(0, Math.min(full.length, charsLeft));
-        charsLeft -= full.length + 6;
-        ctx.fillText(full.slice(0, vis), 22, y);
-        if (vis > 0 && vis < full.length && Math.floor(t * 5) % 2 === 0) {
-          const w = ctx.measureText(full.slice(0, vis)).width;
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(24 + w, y - 14, 9, 18);
-        }
-      });
-
-      // Live bottom telemetry waveform
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      for (let x = 22; x <= 618; x += 8) {
-        const y = 342 + Math.sin(x * 0.03 + t * 4) * 14 + Math.cos(x * 0.07 - t * 2.5) * 6;
-        if (x === 22) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      terminalTex.texture.needsUpdate = true;
-
-      // Top-Left Web Browser Satellite
-      const wCtx = webCardTex.ctx;
-      wCtx.fillStyle = '#140c09';
-      wCtx.fillRect(0, 0, 320, 220);
-      wCtx.fillStyle = '#291811';
-      wCtx.fillRect(0, 0, 320, 26);
-      wCtx.fillStyle = '#fde6c4';
-      wCtx.font = '700 11px monospace';
-      wCtx.fillText('WEB • hencebuilt.in', 14, 17);
-      for (let i = 0; i < 4; i++) {
-        const bw = 90 + Math.abs(Math.sin(t * 1.6 + i)) * 160;
-        wCtx.fillStyle = i === 0 ? '#ea580c' : '#f59e0b';
-        wCtx.fillRect(18, 48 + i * 38, bw, 18);
-      }
-      webCardTex.texture.needsUpdate = true;
-
-      // Top-Right Mobile App Satellite
-      const aCtx = appCardTex.ctx;
-      aCtx.fillStyle = '#140c09';
-      aCtx.fillRect(0, 0, 220, 380);
-      aCtx.fillStyle = '#c2410c';
-      aCtx.fillRect(0, 0, 220, 58);
-      aCtx.fillStyle = '#ffffff';
-      aCtx.font = '700 15px monospace';
-      aCtx.fillText('MOBILE APP', 18, 36);
-      for (let i = 0; i < 3; i++) {
-        const shift = Math.sin(t * 2 + i) * 3;
-        aCtx.fillStyle = '#261710';
-        aCtx.fillRect(16, 84 + i * 86 + shift, 188, 66);
-        aCtx.fillStyle = i === 0 ? '#fde6c4' : '#f59e0b';
-        aCtx.fillRect(28, 102 + i * 86 + shift, 74, 8);
-        aCtx.fillStyle = '#fef3c7';
-        aCtx.fillRect(28, 122 + i * 86 + shift, 140, 8);
-      }
-      appCardTex.texture.needsUpdate = true;
-    }
-
-    // 2. Smooth scroll, overdrive pulse & gyroscope spin
+    // 1. Smooth scroll & overdrive pulse
     smoothScroll.current = THREE.MathUtils.lerp(
       smoothScroll.current,
       scrollProgressRef.current,
@@ -183,7 +98,7 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
     const s = smoothScroll.current;
 
     overdriveRef.current = THREE.MathUtils.lerp(overdriveRef.current, 0, Math.min(1, delta * 2.5));
-    const boost = 1 + overdriveRef.current * 4.5;
+    const boost = 1 + overdriveRef.current * 4.2;
 
     if (shockP.current < 1) {
       shockP.current = Math.min(1, shockP.current + delta * 1.2);
@@ -195,35 +110,61 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
       mat.opacity = p < 1 ? (1 - p) * 0.65 : 0;
     }
 
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += delta * 0.35 * boost;
-      ring1Ref.current.rotation.x = Math.PI / 2.3 + Math.sin(t * 0.4) * 0.15;
-    }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.y -= delta * 0.42 * boost;
-      ring2Ref.current.rotation.z = Math.cos(t * 0.35) * 0.2;
-    }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x += delta * 0.28 * boost;
-      ring3Ref.current.rotation.y += delta * 0.22 * boost;
-    }
-    if (neuralCoreRef.current) {
-      neuralCoreRef.current.rotation.x = t * 0.8;
-      neuralCoreRef.current.rotation.y = t * 1.1;
+    // 2. Kinetic 3x3x3 Cube breathing & slow architectural rotation
+    if (clusterRef.current) {
+      clusterRef.current.rotation.y += delta * 0.28 * boost;
+      clusterRef.current.rotation.x = 0.42 + Math.sin(t * 0.45) * 0.14;
+      clusterRef.current.rotation.z = Math.cos(t * 0.35) * 0.08;
     }
 
-    // Traveling glowing data pulses along the 3 fiber-optic beams
-    pulseRefs.current.forEach((mesh, idx) => {
+    const globalBreath = 1 + (Math.sin(t * 1.1) * 0.5 + 0.5) * 0.16 + overdriveRef.current * 0.28;
+    cubeRefs.current.forEach((mesh, i) => {
       if (!mesh) return;
-      const u = (t * 0.65 + idx * 0.33) % 1;
-      mesh.position.copy(curves[idx].getPointAt(u));
+      const meta = cubes[i];
+      if (meta.isCore) return;
+      const localWave = 1 + Math.sin(t * 1.6 + meta.phase) * 0.06;
+      const expand = globalBreath * localWave;
+      mesh.position.set(
+        meta.basePos[0] * expand,
+        meta.basePos[1] * expand,
+        meta.basePos[2] * expand
+      );
+      mesh.rotation.x = Math.sin(t * 0.7 + meta.phase) * 0.12;
+      mesh.rotation.y = Math.cos(t * 0.6 + meta.phase) * 0.12;
     });
 
-    // Responsive framing (desktop shifted right beside left hero text; mobile cleanly below top text)
+    if (coreRef.current) {
+      coreRef.current.rotation.x = t * 0.9;
+      coreRef.current.rotation.y = t * 1.2;
+      const pulse = 1 + Math.sin(t * 2.6) * 0.12;
+      coreRef.current.scale.setScalar(pulse);
+    }
+
+    if (cageRef.current) {
+      cageRef.current.rotation.y -= delta * 0.18 * boost;
+      cageRef.current.rotation.x += delta * 0.11 * boost;
+    }
+
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.z += delta * 0.32 * boost;
+      ring1Ref.current.rotation.x = Math.PI / 2.3 + Math.sin(t * 0.4) * 0.14;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.y -= delta * 0.38 * boost;
+      ring2Ref.current.rotation.z = Math.cos(t * 0.35) * 0.18;
+    }
+
+    orbitRefs.current.forEach((mesh, idx) => {
+      if (!mesh) return;
+      mesh.rotation.x = t * (0.45 + idx * 0.08);
+      mesh.rotation.y = t * (0.55 + idx * 0.06);
+    });
+
+    // 3. Responsive framing (desktop shifted right on Hero & Contact; mobile cleanly below top text)
     if (rootRef.current) {
       const vw = state.size.width;
       const isMobile = vw < 768;
-      const baseScale = vw < 480 ? 0.58 : vw < 768 ? 0.74 : vw < 1024 ? 0.92 : 1.12;
+      const baseScale = vw < 480 ? 0.62 : vw < 768 ? 0.76 : vw < 1024 ? 0.92 : 1.08;
 
       const contactPull = THREE.MathUtils.smoothstep(s, 0.62, 0.92);
       const targetX = isMobile ? 0 : 1.15 * (1 - s * 0.95) + contactPull * 1.45;
@@ -252,116 +193,101 @@ function EngineeringCoreRig({ scrollProgressRef }: StudioExperienceProps) {
 
   return (
     <group ref={rootRef}>
-      {/* 3-Axis Precision Gyroscopic Orbital Rings — Warm Copper & Champagne Gold */}
-      <mesh ref={ring1Ref} position={[0, 0.05, -0.35]}>
-        <torusGeometry args={[2.35, 0.016, 16, 96]} />
-        <meshBasicMaterial color="#ea580c" transparent opacity={0.6} />
+      {/* Precision Gyroscopic Orbital Rings — Warm Copper & Champagne Gold */}
+      <mesh ref={ring1Ref} position={[0, 0.05, -0.2]}>
+        <torusGeometry args={[2.35, 0.015, 16, 96]} />
+        <meshBasicMaterial color="#ea580c" transparent opacity={0.55} />
       </mesh>
-      <mesh ref={ring2Ref} position={[0, 0.05, -0.35]}>
-        <torusGeometry args={[1.98, 0.012, 16, 96]} />
-        <meshBasicMaterial color="#fde6c4" transparent opacity={0.55} />
-      </mesh>
-      <mesh ref={ring3Ref} position={[0, 0.05, -0.35]}>
-        <torusGeometry args={[1.65, 0.009, 16, 96]} />
-        <meshBasicMaterial color="#f59e0b" transparent opacity={0.48} />
+      <mesh ref={ring2Ref} position={[0, 0.05, -0.2]}>
+        <torusGeometry args={[1.95, 0.011, 16, 96]} />
+        <meshBasicMaterial color="#fde6c4" transparent opacity={0.48} />
       </mesh>
 
-      {/* Centerpiece Floating 3D Holographic Live-Coding Terminal */}
-      <Float speed={1.8} rotationIntensity={0.08} floatIntensity={0.22}>
-        <group position={[0, 0.05, 0.1]}>
-          {/* Dark Titanium Outer Chassis */}
-          <mesh>
-            <boxGeometry args={[2.38, 1.44, 0.07]} />
-            <meshPhysicalMaterial
-              color="#0f172a"
-              roughness={0.2}
-              metalness={0.85}
-              clearcoat={1}
-            />
-          </mesh>
-          {/* Glowing Live Terminal Screen */}
-          <mesh position={[0, 0, 0.04]}>
-            <planeGeometry args={[2.28, 1.34]} />
-            <meshStandardMaterial
-              map={terminalTex.texture}
-              emissive="#1e3a8a"
-              emissiveMap={terminalTex.texture}
-              emissiveIntensity={0.7}
-              roughness={0.18}
-            />
-          </mesh>
-          {/* Angled Metallic Keyboard Deck */}
-          <mesh position={[0, -0.84, 0.42]} rotation={[0.32, 0, 0]}>
-            <boxGeometry args={[2.2, 0.05, 0.85]} />
-            <meshPhysicalMaterial color="#1e293b" roughness={0.25} metalness={0.8} clearcoat={0.8} />
-          </mesh>
-        </group>
-      </Float>
+      {/* Outer Champagne-Gold Wireframe Cube Cage */}
+      <lineSegments ref={cageRef} geometry={cageEdgesGeo} position={[0, 0.05, 0]}>
+        <lineBasicMaterial color="#fde6c4" transparent opacity={0.38} />
+      </lineSegments>
 
-      {/* Satellite 1 (Top-Left): Floating Web Browser Card */}
-      <Float speed={2.2} rotationIntensity={0.12} floatIntensity={0.3}>
-        <mesh position={[-1.92, 1.15, 0.12]} rotation={[0.06, 0.32, 0.04]}>
-          <boxGeometry args={[1.05, 0.72, 0.05]} />
-          <meshStandardMaterial
-            map={webCardTex.texture}
-            emissive="#1d4ed8"
-            emissiveMap={webCardTex.texture}
-            emissiveIntensity={0.6}
-            roughness={0.2}
-          />
-        </mesh>
-      </Float>
-
-      {/* Satellite 2 (Top-Right): Floating Mobile App Glass Slab */}
-      <Float speed={2.4} rotationIntensity={0.12} floatIntensity={0.32}>
-        <mesh position={[1.95, 0.92, 0.22]} rotation={[0.05, -0.34, -0.04]}>
-          <boxGeometry args={[0.64, 1.12, 0.05]} />
-          <meshStandardMaterial
-            map={appCardTex.texture}
-            emissive="#1d4ed8"
-            emissiveMap={appCardTex.texture}
-            emissiveIntensity={0.6}
-            roughness={0.2}
-          />
-        </mesh>
-      </Float>
-
-      {/* Satellite 3 (Bottom-Right): Glowing Copper-Gold Neural Automation Core */}
-      <Float speed={2.6} rotationIntensity={0.4} floatIntensity={0.35}>
-        <group position={[1.6, -1.08, 0.35]}>
-          <mesh ref={neuralCoreRef}>
-            <octahedronGeometry args={[0.32, 0]} />
+      {/* Centerpiece 3x3x3 Kinetic Cube Matrix */}
+      <Float speed={1.6} rotationIntensity={0.08} floatIntensity={0.22}>
+        <group ref={clusterRef} position={[0, 0.05, 0]}>
+          {/* Molten Copper-Gold Inner Core Cube */}
+          <mesh ref={coreRef}>
+            <boxGeometry args={[0.56, 0.56, 0.56]} />
             <meshPhysicalMaterial
               color="#f59e0b"
-              emissive="#c2410c"
-              emissiveIntensity={1.1}
-              roughness={0.1}
-              metalness={0.45}
+              emissive="#ea580c"
+              emissiveIntensity={1.6}
+              roughness={0.12}
+              metalness={0.4}
               clearcoat={1}
             />
           </mesh>
-          <mesh scale={1.45}>
-            <icosahedronGeometry args={[0.32, 1]} />
-            <meshBasicMaterial color="#fde6c4" wireframe transparent opacity={0.5} />
-          </mesh>
+
+          {/* 26 Interlocking Kinetic Cubes */}
+          {cubes.map((meta, i) => {
+            if (meta.isCore) return null;
+            return (
+              <mesh
+                key={i}
+                ref={(el) => {
+                  cubeRefs.current[i] = el;
+                }}
+                position={meta.basePos}
+              >
+                <boxGeometry args={[0.5, 0.5, 0.5]} />
+                {meta.isAccent ? (
+                  <meshPhysicalMaterial
+                    color="#c2410c"
+                    emissive="#9a3412"
+                    emissiveIntensity={0.45}
+                    roughness={0.18}
+                    metalness={0.72}
+                    clearcoat={1}
+                  />
+                ) : meta.isGold ? (
+                  <meshPhysicalMaterial
+                    color="#f59e0b"
+                    emissive="#b45309"
+                    emissiveIntensity={0.28}
+                    roughness={0.16}
+                    metalness={0.82}
+                    clearcoat={1}
+                  />
+                ) : (
+                  <meshPhysicalMaterial
+                    color="#1b110c"
+                    roughness={0.22}
+                    metalness={0.85}
+                    clearcoat={0.9}
+                  />
+                )}
+              </mesh>
+            );
+          })}
         </group>
       </Float>
 
-      {/* Live Fiber-Optic Connection Beams + Zipping Data Orbs */}
-      {beamGeos.map((geo, idx) => (
-        <group key={`beam-${idx}`}>
-          <mesh geometry={geo}>
-            <meshBasicMaterial color={idx === 1 ? '#ea580c' : '#fbbf24'} transparent opacity={0.5} />
-          </mesh>
+      {/* 6 Floating Orbiting Mini-Cubes */}
+      {ORBIT_CUBES.map((item, idx) => (
+        <Float key={idx} speed={item.speed} rotationIntensity={0.25} floatIntensity={0.35}>
           <mesh
             ref={(el) => {
-              pulseRefs.current[idx] = el;
+              orbitRefs.current[idx] = el;
             }}
+            position={item.pos}
           >
-            <sphereGeometry args={[0.048, 12, 12]} />
-            <meshBasicMaterial color="#fef3c7" />
+            <boxGeometry args={[item.size, item.size, item.size]} />
+            <meshPhysicalMaterial
+              color={item.color}
+              emissive={item.color === '#1c120d' ? '#000000' : item.color}
+              emissiveIntensity={item.color === '#1c120d' ? 0 : 0.25}
+              roughness={0.18}
+              metalness={0.78}
+              clearcoat={1}
+            />
           </mesh>
-        </group>
+        </Float>
       ))}
 
       {/* Click-to-Overdrive Expanding Shockwave Ring */}
@@ -391,7 +317,7 @@ export function StudioExperience({ scrollProgressRef }: StudioExperienceProps) {
           <Lightformer form="rect" intensity={1.8} position={[5, -3, 3]} scale={[6, 6, 1]} color="#c2410c" />
         </Environment>
 
-        <EngineeringCoreRig scrollProgressRef={scrollProgressRef} />
+        <KineticCubeRig scrollProgressRef={scrollProgressRef} />
 
         <Stars radius={26} depth={38} count={750} factor={2.4} saturation={0.2} fade speed={1.1} />
         <Sparkles count={40} scale={[9, 5.5, 4]} size={1.6} speed={0.4} opacity={0.5} color="#fde6c4" />

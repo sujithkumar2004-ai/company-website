@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLogo } from './BrandLogo';
@@ -18,12 +18,22 @@ export function Navbar({ isDarkSection }: NavbarProps) {
   const [activeTab, setActiveTab] = useState('top');
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-colors duration-500 ${
-        isDarkSection ? 'text-white' : 'text-[#111318]'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-white/10 bg-[#140b08]/35 backdrop-blur-md'
+          : 'border-transparent bg-transparent'
+      } ${isDarkSection ? 'text-white' : 'text-[#111318]'}`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-4 sm:h-[74px] sm:px-10">
         {/* Left: HenceBuilt HB Monogram + Wordmark */}
@@ -76,7 +86,7 @@ export function Navbar({ isDarkSection }: NavbarProps) {
           type="button"
           aria-label="Toggle navigation menu"
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-white/20 bg-[#02030c]/60 text-white backdrop-blur-md md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-white/20 bg-[#140b08]/75 text-white backdrop-blur-md md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -90,7 +100,7 @@ export function Navbar({ isDarkSection }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="border-b border-white/15 bg-[#02030c]/92 px-6 pb-6 pt-3 backdrop-blur-xl md:hidden"
+            className="border-b border-white/15 bg-[#140b08]/95 px-6 pb-6 pt-3 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-3">
               {NAV_TABS.map((tab) => (
