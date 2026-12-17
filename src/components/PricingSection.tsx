@@ -87,7 +87,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative z-20 scroll-mt-24 px-4 pb-10 pt-10 sm:px-10"
+      className="relative z-20 scroll-mt-14 px-4 pb-10 pt-6 sm:px-10"
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Compact Editorial Header Row — fits cleanly inside 1 viewport */}
@@ -206,7 +206,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               {/* Sharp Square Action Row */}
               <div className="mt-4 flex items-center justify-between gap-2 pt-1">
                 <a
-                  href={`https://wa.me/919444367345?text=${encodeURIComponent(tier.whatsappText)}`}
+                  href={`https://wa.me/919233272501?text=${encodeURIComponent(tier.whatsappText)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none bg-white px-3.5 py-2 font-syne text-[10px] font-bold uppercase tracking-[0.1em] text-[#06080f] transition hover:bg-slate-200"

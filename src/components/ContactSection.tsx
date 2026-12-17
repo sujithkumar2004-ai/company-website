@@ -7,7 +7,7 @@ interface ContactSectionProps {
   selectedPlan: string;
 }
 
-const PHONE_DISPLAY = '+91 94443 67345';
+const PHONE_DISPLAY = '+91 92332 72501';
 const EMAIL_ADDRESS = 'hello@hencebuilt.in';
 
 export function ContactSection({ selectedPlan }: ContactSectionProps) {
@@ -18,7 +18,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const whatsappHref = `https://wa.me/919444367345?text=${encodeURIComponent(
+  const whatsappHref = `https://wa.me/919233272501?text=${encodeURIComponent(
     `Hi HenceBuilt, I'd like to discuss a project. We're looking for help with ${selectedPlan}.`
   )}`;
 
@@ -35,7 +35,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
       `Plan: ${selectedPlan}`,
       `Details: ${question || 'General consultation'}`,
     ].join('\n');
-    return `https://wa.me/919444367345?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/919233272501?text=${encodeURIComponent(text)}`;
   };
 
   const buildFormMailtoHref = () => {
@@ -84,7 +84,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="relative z-20 scroll-mt-24 bg-transparent px-4 pb-10 pt-16 text-white sm:px-10 sm:pt-28"
+      className="relative z-20 scroll-mt-14 bg-transparent px-4 pb-10 pt-10 text-white sm:px-10 sm:pt-12"
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Consistent Eyebrow */}
@@ -103,7 +103,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
         </motion.div>
 
         {/* Consistent Animated Syne Headline */}
-        <h2 className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-4xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+        <h2 className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-3xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
           {['BOOK', 'A'].map((word, i) => (
             <motion.span
               key={word}
@@ -132,7 +132,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.25 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-4 max-w-xl text-center font-serif-editorial text-lg italic tracking-wide text-slate-300 sm:text-xl"
+          className="mx-auto mt-2.5 max-w-xl text-center font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
         >
           Tell us how your business works today — we&apos;ll map out the right website, app, or
           automation plan together.
@@ -144,7 +144,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-12 max-w-2xl rounded-none border border-white/20 bg-[#02030c]/65 p-6 backdrop-blur-[8px] sm:p-9"
+          className="mx-auto mt-6 max-w-2xl rounded-none border border-white/20 bg-[#02030c]/65 p-5 backdrop-blur-[8px] sm:p-7"
         >
           {submitted ? (
             <div className="py-8 text-center">
@@ -225,7 +225,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
               />
 
               <textarea
-                rows={4}
+                rows={3}
                 required
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}

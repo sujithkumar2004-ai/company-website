@@ -33,16 +33,29 @@ export default function App() {
 
   return (
     <div id="top" className="sky-atmosphere-bg relative min-h-screen overflow-x-hidden text-white">
-      {/* Global Cosmic Eclipse Blue Orbital Arc (cleanly framed, no top clipping) */}
+      {/* Crisp Diagonal 45° Accent Lines + Dot-Matrix Clusters (matching the Liquid Effect reference) */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        {/* Top-Right & Bottom-Left Dot-Matrix Clusters */}
         <div
-          className="absolute left-1/2 top-[-8vh] h-[116vh] w-[116vh] -translate-x-1/2 rounded-full border-[2.5px] border-[#1d4ed8]/80 shadow-[0_0_110px_rgba(29,78,216,0.55),inset_0_0_80px_rgba(99,102,241,0.3)]"
+          className="dot-matrix-pattern absolute right-[4%] top-[14%] h-56 w-56 opacity-75 sm:h-72 sm:w-72"
           style={{
-            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 85%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 85%)',
+            maskImage: 'radial-gradient(circle at center, black 35%, transparent 78%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black 35%, transparent 78%)',
           }}
         />
+        <div
+          className="dot-matrix-pattern absolute bottom-[8%] left-[3%] h-52 w-52 opacity-70 sm:h-64 sm:w-64"
+          style={{
+            maskImage: 'radial-gradient(circle at center, black 35%, transparent 78%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black 35%, transparent 78%)',
+          }}
+        />
+
+        {/* Diagonal 45° Crisp Strokes */}
+        <span className="absolute left-[-4%] top-[22%] h-px w-64 -rotate-45 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+        <span className="absolute right-[18%] top-[14%] h-px w-56 -rotate-45 bg-gradient-to-r from-transparent via-[#7dd3fc]/40 to-transparent" />
+        <span className="absolute bottom-[24%] right-[28%] h-px w-72 -rotate-45 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+        <span className="absolute bottom-[12%] left-[12%] h-px w-48 -rotate-45 bg-gradient-to-r from-transparent via-[#818cf8]/35 to-transparent" />
       </div>
 
       {/* Interactive Cursor Aurora Spotlight illuminating the cosmic grid */}

@@ -57,6 +57,12 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Subtle Dot-Matrix Graphic Pattern (Liquid Effect reference) */
+.dot-matrix-pattern {
+  background-image: radial-gradient(rgba(186, 230, 253, 0.32) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
 /* Crisp Editorial Architectural Hairline Border Grid — Ice-Blue Tinted */
 .sky-border-grid {
   background-image:
