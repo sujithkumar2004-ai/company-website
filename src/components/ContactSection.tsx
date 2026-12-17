@@ -87,13 +87,13 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
       className="relative z-20 scroll-mt-14 bg-transparent px-4 pb-10 pt-10 text-white sm:px-10 sm:pt-12"
     >
       <div className="mx-auto max-w-[1280px]">
-        {/* Consistent Eyebrow — pops up from center and glides to left */}
+        {/* Consistent Eyebrow — centered */}
         <motion.div
-          initial={{ opacity: 0, x: 120, scale: 0.9 }}
-          whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          initial={{ opacity: 0, y: -12, scale: 0.92 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center gap-3 lg:justify-start"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-center gap-3"
         >
           <span className="h-[2px] w-8 bg-[#ea580c]" />
           <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
@@ -102,25 +102,25 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
           <span className="h-[2px] w-8 bg-[#ea580c]" />
         </motion.div>
 
-        {/* Consistent Animated Syne Headline — pops up from center and glides to left */}
-        <h2 className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-3xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:justify-start lg:text-left lg:text-5xl xl:text-6xl">
+        {/* Consistent Animated Syne Headline — centered */}
+        <h2 className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-center font-syne text-3xl font-bold uppercase leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
           {['BOOK', 'A'].map((word, i) => (
             <motion.span
               key={word}
-              initial={{ opacity: 0, x: 160, scale: 0.88, filter: 'blur(6px)' }}
-              whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, y: 20, scale: 0.92, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
               viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.65, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block text-white"
             >
               {word}
             </motion.span>
           ))}
           <motion.span
-            initial={{ opacity: 0, x: 180, scale: 0.88, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y: 20, scale: 0.92, filter: 'blur(6px)' }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="text-gradient-machine inline-block"
           >
             CONSULTATION
@@ -128,23 +128,23 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
         </h2>
 
         <motion.p
-          initial={{ opacity: 0, x: 140, scale: 0.92 }}
-          whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.25 }}
-          transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-2.5 max-w-xl text-center font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg lg:mx-0 lg:text-left"
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-2.5 max-w-xl text-center font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
         >
           Tell us how your business works today — we&apos;ll map out the right website, app, or
           automation plan together.
         </motion.p>
 
-        {/* Left-Aligned Consulting Form on Desktop so 3D Animation shines on the right */}
+        {/* Centered Consulting Form — sleek translucent glass so 3D Cube Matrix shines through */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-6 max-w-[560px] rounded-none border border-white/20 bg-[#140b08]/65 p-5 backdrop-blur-[8px] sm:p-6 lg:mx-0"
+          className="mx-auto mt-6 max-w-[560px] rounded-none border border-white/25 bg-[#140b08]/25 p-5 backdrop-blur-[5px] sm:p-6"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">

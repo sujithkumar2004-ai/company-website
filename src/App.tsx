@@ -2,6 +2,8 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
+import { BlogSection } from './components/BlogSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { TypewriterTicker } from './components/MotionText';
 import { StudioExperience } from './three/StudioExperience';
@@ -83,44 +85,45 @@ export default function App() {
           HENCEBUILT
         </div>
 
-        {/* Left-Aligned Consistent Editorial Block — Top-anchored on mobile so it NEVER overlaps the 3D monitor; vertically centered on desktop */}
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-start justify-start pt-4 text-left lg:justify-center lg:pt-0">
-          <div className="max-w-xl">
-            {/* Consistent Eyebrow with Leading Cobalt Bar */}
+        {/* Centered Editorial Block */}
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-start pt-4 text-center lg:justify-center lg:pt-0">
+          <div className="max-w-3xl">
+            {/* Consistent Eyebrow */}
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: -12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center justify-center gap-3"
             >
               <span className="h-[2px] w-8 bg-[#ea580c]" />
               <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
                 From Ideas To Business
               </span>
+              <span className="h-[2px] w-8 bg-[#ea580c]" />
             </motion.div>
 
             {/* Consistent Uppercase Syne Headline */}
-            <h1 className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-syne text-3xl font-bold uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
-              {["LET'S", 'BUILD', 'YOUR'].map((word, i) => (
+            <h1 className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 font-syne text-3xl font-bold uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.75rem]">
+              {['YOUR', 'CONTENT', 'DESERVES', 'A'].map((word, i) => (
                 <motion.span
                   key={word}
-                  initial={{ opacity: 0, x: -28, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: false, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
                   {word}
                 </motion.span>
               ))}
-              {['DIGITAL', 'FUTURE', 'TOGETHER'].map((word, i) => (
+              {['HOME', 'OF', 'ITS', 'OWN'].map((word, i) => (
                 <motion.span
                   key={word}
-                  initial={{ opacity: 0, x: -28, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: false, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: (i + 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.55, delay: (i + 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   className="text-gradient-machine inline-block"
                 >
                   {word}
@@ -133,7 +136,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
+              className="mx-auto mt-4 max-w-xl font-serif-editorial text-base italic tracking-wide text-slate-300 sm:text-lg"
             >
               Websites, Apps &amp; Automation — All Under One Roof.
             </motion.p>
@@ -144,7 +147,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="mt-7 hidden flex-wrap items-center gap-3 lg:flex"
+              className="mt-7 hidden flex-wrap items-center justify-center gap-3 lg:flex"
             >
               <a
                 href="#pricing"
@@ -173,51 +176,54 @@ export default function App() {
         </motion.div>
       </section>
 
-      {/* 02 / ABOUT US SECTION — Software, Website & Automation Team (1-Day Delivery) */}
-      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-10 pt-10 sm:px-10 sm:pb-14 sm:pt-14">
-        <div className="mx-auto max-w-[1360px]">
+      {/* 02 / ABOUT US SECTION — Compact & Balanced */}
+      <section id="about" className="relative z-20 scroll-mt-16 px-4 pb-8 pt-6 sm:px-10 sm:pb-10 sm:pt-8">
+        <div className="mx-auto max-w-[1280px]">
           <motion.div
-            initial={{ opacity: 0, x: -32 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-3"
+            className="flex items-center justify-center gap-3"
           >
             <span className="h-[2px] w-8 bg-[#ea580c]" />
             <span className="font-syne text-xs font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
               About Us
             </span>
+            <span className="h-[2px] w-8 bg-[#ea580c]" />
           </motion.div>
 
-          <h2 className="mt-4 flex max-w-4xl flex-wrap gap-x-3.5 gap-y-1 font-syne text-3xl font-bold uppercase leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-            {['WE', 'BUILD', 'SOFTWARE,', 'WEBSITES', '&', 'AUTOMATION'].map((word, i) => (
+          <h2 className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center font-syne text-xl font-bold uppercase leading-[1.15] tracking-[-0.02em] text-white sm:text-3xl lg:text-4xl">
+            {['SOFTWARE DEVELOPMENT', 'WEBSITES IN 2–7 DAYS', 'MOBILE APPS'].map((item, i) => (
               <motion.span
-                key={`${word}-${i}`}
-                initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
-                whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                key={item}
+                initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: false, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block"
+                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center gap-3"
               >
-                {word}
+                <span>{item}</span>
+                <span className="h-1.5 w-1.5 bg-[#ea580c]" />
               </motion.span>
             ))}
-            {['DELIVERED', 'IN', '1', 'DAY'].map((word, i) => (
+            {['AI & N8N AUTOMATION', 'BUSINESS CONSULTING'].map((item, i) => (
               <motion.span
-                key={`hl-${word}-${i}`}
-                initial={{ opacity: 0, x: -32, filter: 'blur(6px)' }}
-                whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                key={item}
+                initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: false, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: (i + 6) * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="text-gradient-machine inline-block"
+                transition={{ duration: 0.55, delay: (i + 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center gap-3"
               >
-                {word}
+                <span className="text-gradient-machine">{item}</span>
+                {i === 0 && <span className="h-1.5 w-1.5 bg-[#f59e0b]" />}
               </motion.span>
             ))}
           </h2>
 
           <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
-            {/* Bottom-Left Editorial 1-Day Delivery Callout + Animated Typewriter Ticker */}
+            {/* Bottom-Left Editorial Delivery Callout + Animated Typewriter Ticker */}
             <motion.div
               initial={{ opacity: 0, x: -48 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -227,17 +233,17 @@ export default function App() {
             >
               <div className="border-l-2 border-[#ea580c] pl-4">
                 <div className="font-syne text-3xl font-extrabold tracking-tight text-white">
-                  24H
+                  2–7 DAYS
                 </div>
                 <div className="mt-0.5 font-serif-editorial text-lg italic tracking-wide text-slate-300">
-                  Built today. Live tomorrow.
+                  From concept to launch.
                 </div>
               </div>
               <div className="mt-6">
                 <TypewriterTicker
                   phrases={[
                     'Software built to last',
-                    'Shipped in 24 hours',
+                    'Launched in 2–7 days',
                     'Automation without friction',
                     'One studio, every layer',
                   ]}
@@ -246,7 +252,7 @@ export default function App() {
               </div>
             </motion.div>
 
-            {/* Bottom-Right Transparent Sharp Square About Us Card with Left-to-Right Scroll Entrance */}
+            {/* Bottom-Right Transparent Sharp Square About Us Card */}
             <motion.div
               initial={{ opacity: 0, x: -56 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -256,23 +262,24 @@ export default function App() {
             >
               <div className="rounded-none border border-white/20 bg-transparent p-6 backdrop-blur-[6px] sm:p-8">
                 <p className="text-base font-medium leading-relaxed text-white drop-shadow-[0_2px_14px_rgba(2,3,12,0.98)] sm:text-lg">
-                  We are a dedicated engineering team building{' '}
+                  At <span className="font-bold text-[#fde6c4]">HenceBuilt</span>, we build{' '}
                   <span className="font-bold text-white">
-                    custom software, high-converting websites, mobile apps, and smart business
+                    custom software, professional websites, mobile apps and intelligent business
                     automation
                   </span>
-                  . From all-in-one tech services to lightning-fast{' '}
-                  <span className="font-bold text-[#fde6c4]">1-day delivery</span> for starter
-                  launches, we turn your ideas into working digital products without the wait.
+                  . From small businesses and content creators to growing enterprises, we help
+                  brands establish their digital presence with websites delivered in just{' '}
+                  <span className="font-bold text-[#fde6c4]">2–7 days</span>, depending on project
+                  requirements.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {[
                     'SOFTWARE DEVELOPMENT',
-                    'WEBSITES IN 1 DAY',
+                    'WEBSITES IN 2–7 DAYS',
                     'MOBILE APPS',
                     'AI & N8N AUTOMATION',
-                    'ALL TECH SERVICES',
+                    'BUSINESS CONSULTING',
                   ].map((tag) => (
                     <span
                       key={tag}
@@ -288,8 +295,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* 03 / PLANS SECTION — All 3 Exact Pricing Packages */}
+      {/* 03 / PLANS SECTION — All 4 Exact Plan Packages */}
       <PricingSection onSelectPlan={setSelectedPlan} />
+
+      {/* 04 / BLOG SECTION — Rich Link-Preview Cards */}
+      <BlogSection />
+
+      {/* 05 / FAQ SECTION — Expandable Accordion Cards */}
+      <FaqSection />
 
       {/* 04 / CONTACT & FOOTER — 3D Perimeter Wreath Framing CTA */}
       <ContactSection selectedPlan={selectedPlan} />

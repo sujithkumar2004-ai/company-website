@@ -11,6 +11,8 @@ const NAV_TABS = [
   { id: 'top', label: 'Home', href: '#top' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'pricing', label: 'Plans', href: '#pricing' },
+  { id: 'blog', label: 'Blog', href: '#blog' },
+  { id: 'faq', label: 'FAQ', href: '#faq' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 

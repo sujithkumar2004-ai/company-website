@@ -20,6 +20,23 @@ interface PricingTier {
 const PRICING_TIERS: PricingTier[] = [
   {
     index: '01',
+    name: 'Digital Launch',
+    subtitle: 'For small businesses and content creators',
+    price: '₹7,999',
+    maintenance: '+ ₹999/month maintenance',
+    features: [
+      'Professional one-page website',
+      'Mobile-friendly design',
+      'Portfolio or service showcase',
+      'Instagram and YouTube links',
+      'WhatsApp enquiry integration',
+    ],
+    selectValue: 'Digital Launch (₹7,999 + ₹999/month)',
+    whatsappText:
+      "Hi HenceBuilt, I'd like to discuss the Digital Launch package (₹7,999 + ₹999/month maintenance).",
+  },
+  {
+    index: '02',
     name: 'Starter',
     subtitle: 'For small businesses and home entrepreneurs',
     price: '₹19,999',
@@ -38,7 +55,7 @@ const PRICING_TIERS: PricingTier[] = [
       "Hi HenceBuilt, I'd like to discuss the Starter package (₹19,999 + ₹2,499/month maintenance).",
   },
   {
-    index: '02',
+    index: '03',
     name: 'Business Growth',
     subtitle: 'For boutiques, gift shops and growing businesses',
     price: '₹39,999',
@@ -60,7 +77,7 @@ const PRICING_TIERS: PricingTier[] = [
       "Hi HenceBuilt, I'd like to discuss the Business Growth package (₹39,999 + ₹5,999/month maintenance).",
   },
   {
-    index: '03',
+    index: '04',
     name: 'Intelligent Commerce',
     subtitle: 'For businesses requiring advanced automation',
     price: '₹79,999',
@@ -90,23 +107,24 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       className="relative z-20 scroll-mt-14 px-4 pb-10 pt-6 sm:px-10"
     >
       <div className="mx-auto w-full max-w-[1360px]">
-        {/* Compact Editorial Header Row — fits cleanly inside 1 viewport */}
-        <div className="flex flex-col justify-between gap-3 border-b border-white/15 pb-4 md:flex-row md:items-end">
+        {/* Centered Editorial Header Row — fits cleanly inside 1 viewport */}
+        <div className="flex flex-col items-center justify-center gap-2 border-b border-white/15 pb-4 text-center">
           <div>
             <motion.div
-              initial={{ opacity: 0, x: -32 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: -12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.25 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3"
+              className="flex items-center justify-center gap-3"
             >
               <span className="h-[2px] w-8 bg-[#ea580c]" />
               <span className="font-syne text-[11px] font-bold uppercase tracking-[0.26em] text-[#fde6c4]">
                 Plans &amp; Pricing
               </span>
+              <span className="h-[2px] w-8 bg-[#ea580c]" />
             </motion.div>
 
-            <h2 className="mt-2 flex flex-wrap gap-x-2.5 font-syne text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:text-4xl">
+            <h2 className="mt-2 flex flex-wrap justify-center gap-x-2.5 text-center font-syne text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:text-4xl">
               {['CHOOSE', 'YOUR'].map((word, i) => (
                 <motion.span
                   key={word}
@@ -133,20 +151,10 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               ))}
             </h2>
           </div>
-
-          <motion.p
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-sm font-serif-editorial text-lg italic leading-snug text-slate-300"
-          >
-            Transparent pricing for websites, custom dashboards, and automated workflows.
-          </motion.p>
         </div>
 
-        {/* 3 Compact, Sharp-Cornered Pricing Cards — fit cleanly on one single screen */}
-        <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-3">
+        {/* 4 Compact, Sharp-Cornered Plan Cards — fit cleanly on one single screen */}
+        <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => (
             <motion.div
               key={tier.name}
@@ -161,36 +169,22 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               }`}
             >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono-hud text-[10px] tracking-[0.16em] text-slate-400">
-                    {tier.index}
-                  </span>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-syne text-lg font-bold uppercase tracking-tight text-white">
+                    {tier.name}
+                  </h3>
                   {tier.popular && (
-                    <span className="rounded-none bg-[#ea580c] px-2 py-0.5 font-syne text-[9px] font-bold uppercase tracking-[0.14em] text-white">
+                    <span className="shrink-0 rounded-none bg-[#ea580c] px-2 py-0.5 font-syne text-[9px] font-bold uppercase tracking-[0.14em] text-white">
                       Popular
                     </span>
                   )}
                 </div>
-
-                <h3 className="mt-1.5 font-syne text-lg font-bold uppercase tracking-tight text-white">
-                  {tier.name}
-                </h3>
                 <p className="mt-0.5 font-serif-editorial text-xs italic text-slate-300">
                   {tier.subtitle}
                 </p>
 
-                {/* Compact Price Block */}
-                <div className="mt-3 border-y border-white/15 py-2.5">
-                  <div className="font-mono-hud text-2xl font-bold tracking-tight text-gradient-machine">
-                    {tier.price}
-                  </div>
-                  <div className="mt-0.5 font-mono-hud text-[10px] font-medium text-[#fde6c4]">
-                    {tier.maintenance}
-                  </div>
-                </div>
-
                 {/* Compact Features List */}
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-3 space-y-1.5 border-t border-white/15 pt-3">
                   {tier.features.map((feature) => (
                     <li
                       key={feature}
@@ -206,13 +200,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               {/* Sharp Square Action Row */}
               <div className="mt-4 flex items-center justify-between gap-2 pt-1">
                 <a
-                  href={`https://wa.me/919233272501?text=${encodeURIComponent(tier.whatsappText)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none bg-white px-3.5 py-2 font-syne text-[10px] font-bold uppercase tracking-[0.1em] text-[#06080f] transition hover:bg-slate-200"
+                  href="#contact"
+                  onClick={() => onSelectPlan(tier.selectValue)}
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-none bg-white px-3.5 py-2 font-syne text-[10px] font-bold uppercase tracking-[0.12em] text-[#140b08] transition hover:bg-[#ea580c] hover:text-white"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp
+                  Enquiry
                 </a>
                 <a
                   href="#contact"

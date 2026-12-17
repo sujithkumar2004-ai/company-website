@@ -164,10 +164,10 @@ function KineticCubeRig({ scrollProgressRef }: StudioExperienceProps) {
     if (rootRef.current) {
       const vw = state.size.width;
       const isMobile = vw < 768;
-      const baseScale = vw < 480 ? 0.62 : vw < 768 ? 0.76 : vw < 1024 ? 0.92 : 1.08;
+      const baseScale = vw < 480 ? 0.74 : vw < 768 ? 0.9 : vw < 1024 ? 1.08 : 1.26;
 
       const contactPull = THREE.MathUtils.smoothstep(s, 0.62, 0.92);
-      const targetX = isMobile ? 0 : 1.15 * (1 - s * 0.95) + contactPull * 1.45;
+      const targetX = 0;
       const targetY = isMobile ? -0.62 * (1 - s) : -0.05 + s * 0.2 - contactPull * 0.12;
       const targetScale =
         baseScale * (1 - s * 0.18 + contactPull * 0.16) + overdriveRef.current * 0.08;
