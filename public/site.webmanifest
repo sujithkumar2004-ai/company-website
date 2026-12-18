@@ -1,0 +1,16 @@
+{
+  "name": "HenceBuilt — Websites, Apps & Automation",
+  "short_name": "HenceBuilt",
+  "description": "Custom websites, mobile apps, software, and AI business automation delivered in 2–7 days for creators and growing businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140b08",
+  "theme_color": "#C2410C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
