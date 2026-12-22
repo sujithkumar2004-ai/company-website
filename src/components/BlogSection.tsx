@@ -86,7 +86,7 @@ export function BlogSection() {
           </motion.div>
 
           <h2 className="mt-2 flex flex-wrap justify-center gap-x-2.5 text-center font-syne text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:gap-x-3 sm:text-5xl">
-            <span>FEATURED</span>
+            <span>FEATURED </span>
             <span className="text-gradient-machine">BLOGS</span>
           </h2>
         </div>

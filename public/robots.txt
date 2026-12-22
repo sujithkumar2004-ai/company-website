@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hencebuilt.in/sitemap.xml
+Sitemap: https://www.hencebuilt.in/sitemap.xml

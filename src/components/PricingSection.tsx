@@ -134,7 +134,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
-                  {word}
+                  {word}{' '}
                 </motion.span>
               ))}
               {['GROWTH', 'PLAN'].map((word, i) => (
@@ -146,7 +146,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   transition={{ duration: 0.55, delay: (i + 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className="text-gradient-machine inline-block"
                 >
-                  {word}
+                  {word}{' '}
                 </motion.span>
               ))}
             </h2>

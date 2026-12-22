@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { ArrowUp, CheckCircle2, Mail, MessageCircle, Send, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLogo } from './BrandLogo';
+import { navigateTo } from '../seo/routes';
 
 interface ContactSectionProps {
   selectedPlan: string;
@@ -113,7 +114,7 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block text-white"
             >
-              {word}
+              {word}{' '}
             </motion.span>
           ))}
           <motion.span
@@ -316,6 +317,35 @@ export function ContactSection({ selectedPlan }: ContactSectionProps) {
                       Contact
                     </a>
                   </li>
+                </ul>
+              </div>
+
+              {/* Dedicated SEO Pages & Legal */}
+              <div>
+                <div className="font-syne text-[11px] font-bold uppercase tracking-[0.2em] text-[#fde6c4]">
+                  Explore
+                </div>
+                <ul className="mt-3 space-y-2 font-mono-hud text-xs uppercase tracking-[0.14em] text-slate-300">
+                  {[
+                    { label: 'Services', href: '/services' },
+                    { label: 'Solutions', href: '/solutions' },
+                    { label: 'Chennai Web Dev', href: '/web-development-chennai' },
+                    { label: 'Privacy Policy', href: '/privacy-policy' },
+                    { label: 'Terms', href: '/terms' },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo(item.href);
+                        }}
+                        className="transition hover:text-white"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 

@@ -5,13 +5,48 @@ import { PricingSection } from './components/PricingSection';
 import { BlogSection } from './components/BlogSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
+import { SeoSubpage } from './components/SeoSubpage';
 import { TypewriterTicker } from './components/MotionText';
 import { StudioExperience } from './three/StudioExperience';
+import { ROUTE_SEO, applyRouteSeo } from './seo/routes';
+
+const DEDICATED_SUBPAGES = new Set([
+  '/services',
+  '/solutions',
+  '/web-development-chennai',
+  '/privacy-policy',
+  '/terms',
+]);
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState('Starter (₹19,999 + ₹2,499/month)');
   const [cursor, setCursor] = useState({ x: -500, y: -500 });
+  const [pathname, setPathname] = useState(() =>
+    window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '')
+  );
   const scrollProgressRef = useRef(0);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const nextPath =
+        window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '');
+      setPathname(nextPath);
+      applyRouteSeo(nextPath);
+
+      const sectionId = ROUTE_SEO[nextPath]?.sectionId;
+      if (sectionId) {
+        requestAnimationFrame(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,7 +113,11 @@ export default function App() {
 
       <Navbar isDarkSection={true} />
 
-      {/* 01 / HERO SECTION — Full viewport height so About Us never peeks in on Home */}
+      {DEDICATED_SUBPAGES.has(pathname) ? (
+        <SeoSubpage path={pathname} />
+      ) : (
+        <>
+          {/* 01 / HERO SECTION — Full viewport height so About Us never peeks in on Home */}
       <section className="relative z-20 flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pb-6 pt-20 sm:px-10 sm:pb-7 sm:pt-24">
         {/* Subtle Giant Ghost Watermark behind the 3D Sculpture */}
         <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center font-syne text-[16vw] font-extrabold uppercase leading-none tracking-[-0.05em] text-white/[0.025]">
@@ -114,7 +153,7 @@ export default function App() {
                   transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
-                  {word}
+                  {word}{' '}
                 </motion.span>
               ))}
               <motion.span
@@ -218,7 +257,7 @@ export default function App() {
                 transition={{ duration: 0.55, delay: (i + 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 className="text-gradient-machine inline-block"
               >
-                {word}
+                {word}{' '}
               </motion.span>
             ))}
           </h2>
@@ -301,8 +340,10 @@ export default function App() {
       {/* 05 / FAQ SECTION — Expandable Accordion Cards */}
       <FaqSection />
 
-      {/* 04 / CONTACT & FOOTER — 3D Perimeter Wreath Framing CTA */}
-      <ContactSection selectedPlan={selectedPlan} />
+          {/* 06 / CONTACT & FOOTER — 3D Perimeter Wreath Framing CTA */}
+          <ContactSection selectedPlan={selectedPlan} />
+        </>
+      )}
     </div>
   );
 }

@@ -121,7 +121,7 @@ export function FaqSection() {
           </motion.div>
 
           <h2 className="mt-1 flex flex-wrap justify-center gap-x-2 text-center font-syne text-xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-white sm:gap-x-2.5 sm:text-4xl">
-            <span>FREQUENTLY ASKED</span>
+            <span>FREQUENTLY ASKED </span>
             <span className="text-gradient-machine">QUESTIONS</span>
           </h2>
         </div>
